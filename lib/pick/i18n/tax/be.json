@@ -1,0 +1,41 @@
+{
+  "format": {
+    "vlees": { "slug": "vleesgerechten", "title": "Vleesgerechten", "lead": "{n} gerechten waarin vlees de hoofdrol speelt, van kip met dragonroomsaus tot kalkoenfilet, elk met tijd, voedingswaarden en geschatte prijs." },
+    "brood": { "slug": "broodjes-burgers-en-pizza", "title": "Broodjes, burgers en pizza", "lead": "{n} belegde broodjes, pistolets, burgers en pizza's voor 's middags of 's avonds, met de geschatte prijs per portie erbij." },
+    "soep": { "slug": "soep-recepten", "title": "Soep recepten", "lead": "{n} soepen, van preisoep tot pho. Bij elke soep zie je de bereidingstijd, de calorieën en wat een portie ongeveer kost." },
+    "stoofpot": { "slug": "stoofpotjes", "title": "Stoofpotjes en stoverij", "lead": "{n} stoofpotjes die rustig staan te sudderen, van ragout en pot-au-feu tot tajine, met tijd en geschatte prijs per portie." },
+    "ovenschotel": { "slug": "ovenschotels", "title": "Ovenschotels", "lead": "{n} ovenschotels, quiches en gratins, van witloof met hesp en kaassaus tot ovenpasta, met tijd en geschatte prijs per portie." },
+    "pasta": { "slug": "pasta-recepten", "title": "Pasta recepten", "lead": "{n} pastagerechten, van amatriciana tot tortellini met roomsaus, met bereidingstijd en wat een portie ongeveer kost." },
+    "salade": { "slug": "maaltijdsalades", "title": "Maaltijdsalades", "lead": "{n} salades die vullen als een volledige maaltijd, van Caesar met kip tot quinoasalade, met calorieën, eiwitten en geschatte prijs." },
+    "groente": { "slug": "groentegerechten", "title": "Groentegerechten", "lead": "{n} gerechten waarin groenten het bord vullen, zoals gestoofd witloof of asperges op Vlaamse wijze, met voedingswaarden en geschatte prijs." },
+    "vis": { "slug": "visgerechten", "title": "Visgerechten", "lead": "{n} gerechten met vis of scampi op het bord, uit de pan of uit de oven, met tijd, voedingswaarden en geschatte prijs." },
+    "rijst": { "slug": "rijstgerechten", "title": "Rijstgerechten", "lead": "{n} gerechten met rijst als basis, van paella tot biryani en gebakken rijst. Tijd, voedingswaarden en geschatte prijs staan erbij." },
+    "curry": { "slug": "curry-recepten", "title": "Curry recepten", "lead": "{n} curry's, met kip, vis, linzen of groenten. Bij elk recept staan de bereidingstijd en de geschatte prijs per portie." },
+    "ei": { "slug": "eiergerechten", "title": "Eiergerechten", "lead": "{n} gerechten rond het ei: omelet, frittata, spek met eieren en meer, met de eiwitten en de geschatte prijs per portie." },
+    "wok": { "slug": "wok-recepten", "title": "Wok recepten", "lead": "{n} wokgerechten met noedels, rijst, tofu of scampi. Snel klaar, met tijd en geschatte prijs bij elk recept." },
+    "aardappel": { "slug": "aardappelgerechten", "title": "Aardappelgerechten", "lead": "{n} gerechten waarin de aardappel centraal staat, van rösti tot aardappelen in de schil, met tijd en geschatte prijs." },
+    "friet": { "slug": "gerechten-met-frietjes", "title": "Gerechten met frietjes", "lead": "{n} klassiekers met een portie frietjes erbij, van cordon bleu tot américain, met calorieën en geschatte prijs per portie." }
+  },
+  "cuisine": {
+    "belgisch": { "slug": "belgische-recepten", "title": "Belgische recepten", "lead": "{n} gerechten uit de Belgische keuken, van witloof in de oven tot een croque, met tijd, voedingswaarden en geschatte prijs." },
+    "italiaans": { "slug": "italiaanse-recepten", "title": "Italiaanse recepten", "lead": "{n} Italiaanse gerechten: pasta, pizza, lasagne en gnocchi. Bij elk recept staan de tijd en de geschatte prijs per portie." },
+    "aziatisch": { "slug": "aziatische-recepten", "title": "Aziatische recepten", "lead": "{n} gerechten uit de Aziatische keuken, van pho tot bibimbap en gyoza, met tijd en geschatte prijs per portie." },
+    "frans": { "slug": "franse-recepten", "title": "Franse recepten", "lead": "{n} Franse klassiekers, van boeuf bourguignon tot tartiflette en uiensoep, met voedingswaarden en geschatte prijs." },
+    "turks": { "slug": "turkse-recepten", "title": "Turkse recepten", "lead": "{n} Turkse gerechten, van durum met kip tot imam bayildi en sucuk met eieren, met tijd en geschatte prijs per portie." },
+    "marokkaans": { "slug": "marokkaanse-recepten", "title": "Marokkaanse recepten", "lead": "{n} Marokkaanse gerechten: tajines, kefta, chakchouka en meer, met bereidingstijd en geschatte prijs per portie." },
+    "indiaas": { "slug": "indiase-recepten", "title": "Indiase recepten", "lead": "{n} Indiase gerechten, van kip tikka masala tot biryani en groentekorma, met voedingswaarden en geschatte prijs." },
+    "grieks": { "slug": "griekse-recepten", "title": "Griekse recepten", "lead": "{n} Griekse gerechten zoals moussaka, bifteki en citroenkip met aardappelen, met tijd en geschatte prijs per portie." },
+    "mexicaans": { "slug": "mexicaanse-recepten", "title": "Mexicaanse recepten", "lead": "{n} Mexicaanse gerechten: fajitas, quesadilla's, nacho's uit de oven en chili, met voedingswaarden en geschatte prijs." },
+    "midden-oosten": { "slug": "midden-oosterse-recepten", "title": "Midden-Oosterse recepten", "lead": "{n} gerechten uit het Midden-Oosten, zoals falafel, fattoush en mujaddara, met bereidingstijd en geschatte prijs." }
+  },
+  "star": {
+    "gehakt": { "slug": "recepten-met-gehakt", "title": "Recepten met gehakt", "lead": "{n} gerechten met gehakt, van hachis parmentier tot lahmacun en keema, met bereidingstijd en geschatte prijs per portie." },
+    "ei": { "slug": "recepten-met-eieren", "title": "Recepten met eieren", "lead": "{n} gerechten waarin eieren het hoofdingrediënt zijn. Goedkoop en snel, met voedingswaarden en geschatte prijs erbij." },
+    "aardappel": { "slug": "recepten-met-aardappelen", "title": "Recepten met aardappelen", "lead": "{n} gerechten met aardappelen als hoofdingrediënt, zoals gratin dauphinois en tortilla, met tijd en geschatte prijs." },
+    "tomaat": { "slug": "recepten-met-tomaten", "title": "Recepten met tomaten", "lead": "{n} gerechten waarin tomaten de smaak bepalen, van gazpacho tot tomatentaart, met calorieën en geschatte prijs per portie." },
+    "spinazie": { "slug": "recepten-met-spinazie", "title": "Recepten met spinazie", "lead": "{n} gerechten met spinazie, van spinaziestoemp tot pasta en flensjes, met bereidingstijd en geschatte prijs per portie." },
+    "aubergine": { "slug": "recepten-met-aubergine", "title": "Recepten met aubergine", "lead": "{n} gerechten met aubergine, zoals moussaka, pasta alla Norma en zaalouk, met voedingswaarden en geschatte prijs." },
+    "witloof": { "slug": "recepten-met-witloof", "title": "Recepten met witloof", "lead": "{n} gerechten met witloof: gestoofd, in de oven, in stoemp, soep of salade, met tijd en geschatte prijs per portie." },
+    "zalm": { "slug": "recepten-met-zalm", "title": "Recepten met zalm", "lead": "{n} gerechten met zalm, van teriyakizalm tot lasagne en pasta met room, met voedingswaarden en geschatte prijs." }
+  }
+}

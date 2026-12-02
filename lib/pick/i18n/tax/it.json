@@ -1,0 +1,108 @@
+{
+  "format": {
+    "pasta": {
+      "slug": "ricette-di-pasta",
+      "title": "Ricette di pasta",
+      "lead": "{n} primi di pasta, dalla carbonara ai sughi di tutti i giorni, ognuno con tempo, macro e costo stimato a porzione."
+    },
+    "carne": {
+      "slug": "secondi-di-carne",
+      "title": "Secondi di carne",
+      "lead": "{n} piatti di carne tra arrosti, scaloppine, polpette e spezzatini, con minuti di cottura, proteine e costo stimato."
+    },
+    "verdure": {
+      "slug": "ricette-con-le-verdure",
+      "title": "Ricette con le verdure",
+      "lead": "{n} piatti in cui le verdure sono protagoniste: ripiene, in padella o al forno. Trovi tempo, calorie e costo stimato."
+    },
+    "pesce": {
+      "slug": "secondi-di-pesce",
+      "title": "Secondi di pesce",
+      "lead": "{n} secondi di pesce, molluschi e crostacei, al forno, in umido o in padella, con tempo, macro e costo stimato a porzione."
+    },
+    "forno": {
+      "slug": "piatti-al-forno",
+      "title": "Piatti al forno: lasagne, sformati e torte salate",
+      "lead": "{n} teglie da portare in tavola: lasagne, pasta al forno, parmigiane e torte salate, con tempi e costo stimato a porzione."
+    },
+    "legumi": {
+      "slug": "ricette-con-i-legumi",
+      "title": "Ricette con i legumi",
+      "lead": "{n} piatti con ceci, lenticchie, fagioli e piselli. Per ognuno vedi quanto ci metti, le proteine e il costo stimato."
+    },
+    "zuppa": {
+      "slug": "zuppe-e-vellutate",
+      "title": "Zuppe e vellutate",
+      "lead": "{n} zuppe, creme e vellutate per le sere fredde, con tempo di cottura, calorie e costo stimato a porzione."
+    },
+    "insalata": {
+      "slug": "insalate-e-piatti-freddi",
+      "title": "Insalate e piatti freddi",
+      "lead": "{n} insalatone, bowl e piatti freddi che fanno da pasto completo, con macro e costo stimato per ogni porzione."
+    },
+    "uova": {
+      "slug": "ricette-con-le-uova",
+      "title": "Ricette con le uova",
+      "lead": "{n} frittate e piatti a base di uova, svelti e poco costosi. Ogni ricetta indica tempo, macro e costo stimato."
+    },
+    "risotto": {
+      "slug": "risotti",
+      "title": "Risotti e piatti di riso",
+      "lead": "{n} risotti e primi di riso, dalla milanese alla zucca, con minuti ai fornelli, macro e costo stimato a porzione."
+    },
+    "pizza": {
+      "slug": "pizza-fatta-in-casa",
+      "title": "Pizza fatta in casa e focacce",
+      "lead": "{n} pizze, focacce e calzoni da fare nel forno di casa, con tempi, calorie e costo stimato a porzione."
+    },
+    "panino": {
+      "slug": "panini-e-toast",
+      "title": "Panini e toast",
+      "lead": "{n} panini, toast e sfizi da mangiare con le mani, pronti in poco. Per ognuno trovi macro e costo stimato."
+    },
+    "piadina": {
+      "slug": "piadine-e-tortillas",
+      "title": "Piadine farcite, tacos e burrito",
+      "lead": "{n} idee tra piadine romagnole e tortillas ripiene, con tempo di preparazione, macro e costo stimato a porzione."
+    },
+    "minestra": {
+      "slug": "minestre-e-pasta-in-brodo",
+      "title": "Minestre e pasta in brodo",
+      "lead": "{n} minestre di casa, dal minestrone ai tortellini in brodo, con tempo, calorie e costo stimato a porzione."
+    }
+  },
+  "cuisine": {
+    "asiatica": {
+      "slug": "ricette-asiatiche",
+      "title": "Ricette asiatiche",
+      "lead": "{n} piatti di ispirazione asiatica rifatti a casa, dal riso alla cantonese al pad thai, con tempo, macro e costo stimato."
+    }
+  },
+  "star": {
+    "spaghetti": {
+      "slug": "ricette-con-gli-spaghetti",
+      "title": "Ricette con gli spaghetti",
+      "lead": "{n} modi di fare gli spaghetti, da aglio e olio alle vongole. Per ognuno tempo, macro e costo stimato a porzione."
+    },
+    "ceci": {
+      "slug": "ricette-con-i-ceci",
+      "title": "Ricette con i ceci",
+      "lead": "{n} piatti con i ceci, dalla pasta e ceci all'hummus, economici e sazianti. Trovi tempo, proteine e costo stimato."
+    },
+    "zucchine": {
+      "slug": "ricette-con-le-zucchine",
+      "title": "Ricette con le zucchine",
+      "lead": "{n} ricette per usare le zucchine: frittata, parmigiana, risotto, ripiene. Con tempo, calorie e costo stimato a porzione."
+    },
+    "vitello": {
+      "slug": "ricette-con-il-vitello",
+      "title": "Ricette con il vitello",
+      "lead": "{n} classici con il vitello, dalle scaloppine al vitello tonnato, con tempo di cottura, macro e costo stimato a porzione."
+    },
+    "macinato": {
+      "slug": "ricette-con-carne-macinata",
+      "title": "Ricette con la carne macinata",
+      "lead": "{n} piatti con il macinato: polpette, polpettone, hamburger e chili. Per ognuno vedi tempo, proteine e costo stimato."
+    }
+  }
+}

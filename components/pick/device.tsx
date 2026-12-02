@@ -1,200 +1,175 @@
-// The app, on screen. Three iPhone frames rebuilt in HTML from the real
-// catalog — the plan, the grocery list it produces and a recipe — so the
-// marketing page shows the actual product instead of describing it.
+// The app, on screen. The plan screen is rebuilt in HTML to match the real
+// one (greeting, cost ring, today's dish as a photo card, the rest of the week
+// in rows), fed by the edition's own recipe book.
 
-import {
-  groceryList,
-  money,
-  qtyLabel,
-  tagLabel,
-  type Recipe,
-} from "@/lib/pick-catalog"
-import { dishImg, T, type Lang } from "@/lib/pick-content"
-import { IconCheck, IconSwap } from "./icons"
+import { clock, groceryList, qtyLabel, stores, type Recipe } from "@/lib/pick/catalog"
+import { fill } from "@/lib/pick/i18n"
+import { EXTRA } from "@/lib/pick/i18n/extra"
+import type { Plan } from "@/lib/pick/plans"
+import { dishImg, ed, moneyShort, storeLogo, type Loc } from "@/lib/pick/site"
+import { T } from "./chrome"
+import { IconCheck } from "./icons"
 
-const DAYS: Record<Lang, string[]> = {
-  en: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-  es: ["Lun", "Mar", "Mié", "Jue", "Vie"],
+const X = (loc: Loc) => EXTRA[ed(loc).lang]
+const vibeOf = (loc: Loc, r: Recipe) => {
+  const t = T(loc)
+  return t.labels.vibes[r.vibe as keyof typeof t.labels.vibes] ?? r.vibe
 }
 
-export function Phone({
-  children,
-  label,
-  caption,
-  className = "",
-}: {
-  children: React.ReactNode
-  label: string
-  caption: string
-  className?: string
-}) {
+export function Phone({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <figure className={`p-phonewrap ${className}`}>
-      <div className="p-phone">
-        <div className="p-phone__island" aria-hidden="true" />
-        <div className="p-phone__screen">{children}</div>
-      </div>
-      <figcaption>
-        <strong>{label}</strong>
-        <span>{caption}</span>
-      </figcaption>
-    </figure>
-  )
-}
-
-function ScreenHead({ title, right }: { title: string; right?: React.ReactNode }) {
-  return (
-    <div className="p-scr__head">
-      <span className="p-scr__title">{title}</span>
-      {right}
+    <div className={`d-phone ${className}`}>
+      <div className="d-phone__island" aria-hidden="true" />
+      <div className="d-phone__screen">{children}</div>
     </div>
   )
 }
 
-/** Screen 1 — the week Pick builds, with the budget bar at the bottom. */
-export function PlanScreen({
-  lang,
-  week,
-  budget,
-  store,
-}: {
-  lang: Lang
-  week: Recipe[]
-  budget: number
-  store: string
-}) {
-  const total = week.reduce((s, r) => s + r.price, 0)
-  const pct = Math.min(100, Math.round((total / budget) * 100))
+/** The plan tab: what you see when you open Pick. */
+export function PlanScreen({ loc, plan, budget, store }: { loc: Loc; plan: Plan; budget: number; store: { name: string; logo: string } }) {
+  const t = T(loc)
+  const x = X(loc)
+  const pct = Math.min(100, Math.round((plan.total / budget) * 100))
+  const dinners = plan.meals.filter((m) => m.slot === "dinner")
+  const [first, ...rest] = dinners
+  const items = groceryList(plan.meals.map((m) => m.recipe), plan.people).reduce((s, g) => s + g.items.length, 0)
   return (
-    <>
-      <ScreenHead
-        title={T.planTitle[lang]}
-        right={<span className="p-scr__chip">{store}</span>}
-      />
-      <div className="p-scr__body">
-        {week.map((r, i) => (
-          <div className="p-scr__meal" key={r.id}>
-            <span className="p-scr__day">{DAYS[lang][i]}</span>
-            <img src={dishImg(r.id, 360)} alt="" width={40} height={40} loading="lazy" />
-            <span className="p-scr__mealbody">
-              <strong>{r.name}</strong>
-              <span>{r.minutes} min · {tagLabel(lang, r.tag)}</span>
-            </span>
-            <span className="p-scr__price">{money(lang, r.price)}</span>
-          </div>
-        ))}
-      </div>
-      <div className="p-scr__foot">
-        <div className="p-scr__bar" aria-hidden="true">
-          <span style={{ width: `${pct}%` }} />
+    <div className="d-plan">
+      <div className="d-plan__top">
+        <div>
+          <span className="d-kicker">{x.greeting}</span>
+          <strong className="d-plan__chef">{x.chef}</strong>
         </div>
-        <div className="p-scr__footrow">
-          <span>{money(lang, Math.round(total * 100) / 100)}</span>
-          <span>/ {money(lang, budget)}</span>
+        <span className="d-store">
+          <img src={storeLogo(store.logo)} alt="" width={22} height={22} />
+          {store.name}
+        </span>
+      </div>
+      <div className="d-plan__cards">
+        <div className="d-cost">
+          <span className="d-ring" style={{ ["--pct" as string]: pct }}><b>{pct}%</b></span>
+          <span>
+            <em>{x.approx}</em>
+            <strong>{ed(loc).money(plan.total)}</strong>
+            <small>{fill(x.of, { price: moneyShort(loc, budget) })}</small>
+          </span>
+        </div>
+        <div className="d-shop">
+          <strong>{x.shop}</strong>
+          <small>{fill(x.toBuy, { n: items })}</small>
+          <i />
         </div>
       </div>
-    </>
+      <div className="d-today">
+        <img src={dishImg(first.recipe.id, 640)} alt="" width={300} height={300} />
+        <span className="d-today__day">{t.plans.days[first.day]}</span>
+        <div className="d-today__body">
+          <strong>{first.recipe.name}</strong>
+          <span>
+            <b>{clock(first.recipe)} {t.recipe.min}</b>
+            <b>{ed(loc).money(first.recipe.price * plan.people)}</b>
+          </span>
+        </div>
+      </div>
+      <span className="d-rest">{x.rest}</span>
+      {rest.slice(0, 3).map((m) => (
+        <div className="d-row" key={m.recipe.id}>
+          <span className="d-row__day">{t.plans.daysShort[m.day]}</span>
+          <img src={dishImg(m.recipe.id, 320)} alt="" width={64} height={64} />
+          <span className="d-row__body">
+            <strong>{m.recipe.name}</strong>
+            <small>{clock(m.recipe)} {t.recipe.min}</small>
+            <em>{vibeOf(loc, m.recipe)}</em>
+          </span>
+          <b>{ed(loc).money(m.recipe.price * plan.people)}</b>
+        </div>
+      ))}
+    </div>
   )
 }
 
-/** Screen 2 — the grocery list those dinners produce, grouped by aisle. */
-export function ListScreen({ lang, week }: { lang: Lang; week: Recipe[] }) {
-  const groups = groceryList(lang, week).slice(0, 3)
-  let n = 0
-  return (
-    <>
-      <ScreenHead
-        title={lang === "es" ? "la compra" : "groceries"}
-        right={<span className="p-scr__chip">{groups.reduce((s, g) => s + g.items.length, 0)}</span>}
-      />
-      <div className="p-scr__body p-scr__body--list">
-        {groups.map((g) => (
-          <div key={g.aisle} className="p-scr__aisle">
-            <span className="p-scr__aisletitle">{g.label}</span>
-            {g.items.slice(0, 4).map((it) => {
-              const done = n++ % 3 === 0
-              return (
-                <div className={`p-scr__item ${done ? "is-done" : ""}`} key={it.name}>
-                  <span className="p-scr__box">{done && <IconCheck size={12} />}</span>
-                  <span className="p-scr__itemname">{it.name}</span>
-                  <span className="p-scr__qty">{qtyLabel(it.qty, it.unit)}</span>
-                </div>
-              )
-            })}
-          </div>
-        ))}
-      </div>
-    </>
-  )
-}
-
-/** Screen 3 — a recipe as the app shows it: photo, macros, ingredients. */
-export function RecipeScreen({ lang, recipe }: { lang: Lang; recipe: Recipe }) {
+/** The recipe screen: photo, macros, ingredients. */
+export function RecipeScreen({ loc, recipe }: { loc: Loc; recipe: Recipe }) {
+  const t = T(loc)
   const macros: [string, string][] = [
-    [T.kcal[lang], `${recipe.kcal}`],
-    [T.protein[lang], `${recipe.protein}g`],
-    [T.carbs[lang], `${recipe.carbs}g`],
-    [T.fats[lang], `${recipe.fats}g`],
+    [`${recipe.kcal}`, "kcal"],
+    [`${clock(recipe)}m`, t.recipe.time],
+    [`${recipe.carbs}g`, t.recipe.carbs],
+    [`${recipe.protein}g`, t.recipe.protein],
   ]
   return (
-    <>
-      <div className="p-scr__hero">
-        <img src={dishImg(recipe.id, 360)} alt="" width={280} height={170} loading="lazy" />
-        <span className="p-scr__herochip">
-          <IconSwap size={13} /> {lang === "es" ? "cambiar" : "swap"}
-        </span>
+    <div className="d-recipe">
+      <div className="d-recipe__hero">
+        <img src={dishImg(recipe.id, 640)} alt="" width={300} height={220} loading="lazy" />
+        <strong>{recipe.name}</strong>
       </div>
-      <div className="p-scr__body p-scr__body--recipe">
-        <strong className="p-scr__recipename">{recipe.name}</strong>
-        <span className="p-scr__recipemeta">
-          {recipe.minutes} min · {money(lang, recipe.price)} · {tagLabel(lang, recipe.tag)}
-        </span>
-        <div className="p-scr__macros">
-          {macros.map(([k, v]) => (
-            <span key={k}>
-              <strong>{v}</strong>
-              <em>{k}</em>
-            </span>
-          ))}
-        </div>
-        <span className="p-scr__aisletitle">{T.ingredients[lang]}</span>
-        {recipe.ingredients.slice(0, 4).map((it) => (
-          <div className="p-scr__item" key={it.name}>
-            <span className="p-scr__emoji" aria-hidden="true">{it.emoji}</span>
-            <span className="p-scr__itemname">{it.name}</span>
-            <span className="p-scr__qty">{qtyLabel(it.qty, it.unit)}</span>
+      <div className="d-macros">
+        {macros.map(([v, k]) => (
+          <span key={k}><strong>{v}</strong><em>{k}</em></span>
+        ))}
+      </div>
+      <span className="d-recipe__h">{t.recipe.ingredients}</span>
+      <div className="d-ings">
+        {recipe.ingredients.slice(0, 5).map((it) => (
+          <div key={it.name + it.unit}>
+            <span aria-hidden="true">{it.emoji}</span>
+            <strong>{it.name}</strong>
+            <small>{qtyLabel(it.qty, it.unit)}</small>
           </div>
         ))}
       </div>
-    </>
-  )
-}
-
-/** The three-phone showcase used on the landing page. */
-export function DeviceShowcase({
-  lang,
-  week,
-  budget,
-  store,
-  captions,
-}: {
-  lang: Lang
-  week: Recipe[]
-  budget: number
-  store: string
-  captions: { plan: [string, string]; list: [string, string]; recipe: [string, string] }
-}) {
-  return (
-    <div className="p-phones">
-      <Phone label={captions.plan[0]} caption={captions.plan[1]}>
-        <PlanScreen lang={lang} week={week} budget={budget} store={store} />
-      </Phone>
-      <Phone label={captions.list[0]} caption={captions.list[1]} className="p-phonewrap--lift">
-        <ListScreen lang={lang} week={week} />
-      </Phone>
-      <Phone label={captions.recipe[0]} caption={captions.recipe[1]}>
-        <RecipeScreen lang={lang} recipe={week[0]} />
-      </Phone>
     </div>
   )
 }
+
+/**
+ * The shopping ticket, the way the app prints it: a paper receipt. On the web
+ * the lines are the dishes of the week (the app's own ticket lists every
+ * product, pack by pack).
+ */
+export function Ticket({ loc, plan, className = "", limit = 7 }: { loc: Loc; plan: Plan; className?: string; limit?: number }) {
+  const t = T(loc)
+  const x = X(loc)
+  const people = plan.people === 1 ? t.plans.people1 : fill(t.plans.peopleN, { n: plan.people })
+  return (
+    <div className={`d-ticket ${className}`}>
+      <div className="d-ticket__head">
+        <strong>PICK</strong>
+        <span>{fill(x.ticketHead, { people })}</span>
+      </div>
+      <ul>
+        {plan.meals.slice(0, limit).map((m) => (
+          <li key={m.slot + m.recipe.id}>
+            <span className="d-ticket__box"><IconCheck size={11} /></span>
+            <span>{m.recipe.name}</span>
+            <b>{ed(loc).money(m.recipe.price * plan.people)}</b>
+          </li>
+        ))}
+      </ul>
+      <div className="d-ticket__total">
+        <span>{x.ticketTotal}</span>
+        <b>{ed(loc).money(plan.total)}</b>
+      </div>
+      <p>{x.ticketNote}</p>
+      <div className="d-ticket__bars" aria-hidden="true" />
+      <em>{x.thanks}</em>
+    </div>
+  )
+}
+
+/** The plan of the page, on the phone: what this exact week looks like in the app. */
+export function PlanStage({ loc, plan, store }: { loc: Loc; plan: Plan; store?: { name: string; logo: string } }) {
+  const x = X(loc)
+  // A week without a cap is shown against a round budget just above its total.
+  const budget = plan.budget ?? Math.ceil((plan.total * 1.12) / 5) * 5
+  return (
+    <div className="ph-stage" aria-hidden="true">
+      <span className="ph-blob" />
+      <Phone>
+        <PlanScreen loc={loc} plan={plan} budget={budget} store={store ?? stores(loc)[0]} />
+      </Phone>
+      <span className="h-sticker ph-sticker"><IconCheck size={16} /> {x.heroTag}</span>
+    </div>
+  )
+}
+

@@ -1,0 +1,30 @@
+{
+ "notice-en": {
+  "title": "Legal Notice",
+  "description": "Legal notice and owner identification for Pick, published by TREMPIDO SL."
+ },
+ "notice-es": {
+  "title": "Aviso Legal",
+  "description": "Aviso legal e identificación del titular de Pick, app publicada por TREMPIDO SL."
+ },
+ "privacy-en": {
+  "title": "Privacy Policy",
+  "description": "Pick's privacy policy: no account, your plan stays on your iPhone, anonymous EU-hosted usage analytics."
+ },
+ "privacy-es": {
+  "title": "Política de Privacidad",
+  "description": "Política de privacidad de Pick: sin cuenta, tu plan se queda en tu iPhone y analíticas de uso anónimas alojadas en la Unión Europea."
+ },
+ "support-en": {
+  "title": "Support",
+  "description": "Get help with Pick: contact support, manage or cancel your subscription, restore purchases and delete your data."
+ },
+ "terms-en": {
+  "title": "Terms of Use (EULA)",
+  "description": "Terms of Use and End-User Licence Agreement for Pick: licence, auto-renewable subscriptions, nutrition and allergy disclaimer, price estimates and Apple's minimum EULA terms."
+ },
+ "terms-es": {
+  "title": "Condiciones de uso (EULA)",
+  "description": "Condiciones de uso y contrato de licencia de usuario final de Pick: licencia, suscripciones de renovación automática, aviso sobre nutrición y alergias, precios estimados y términos mínimos de Apple."
+ }
+}

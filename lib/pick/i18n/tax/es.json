@@ -1,0 +1,203 @@
+{
+  "format": {
+    "carne": {
+      "slug": "platos-de-carne",
+      "title": "Platos de carne",
+      "lead": "{n} platos de carne de siempre, del pollo al ajillo a las albóndigas en salsa, con tiempo, macros y coste estimado por ración."
+    },
+    "pescado": {
+      "slug": "platos-de-pescado",
+      "title": "Platos de pescado",
+      "lead": "{n} platos con el pescado como protagonista, cada uno con su tiempo de preparación, sus macros y lo que cuesta la ración."
+    },
+    "ensalada": {
+      "slug": "recetas-de-ensaladas",
+      "title": "Recetas de ensaladas",
+      "lead": "{n} ensaladas que valen como plato único, con calorías, proteínas y coste estimado por ración."
+    },
+    "horno": {
+      "slug": "platos-al-horno",
+      "title": "Platos al horno",
+      "lead": "{n} asados, gratinados y bandejas de horno: pescados, verduras y carnes con su tiempo, sus macros y su coste estimado."
+    },
+    "verdura": {
+      "slug": "recetas-de-verduras",
+      "title": "Recetas de verduras",
+      "lead": "{n} platos donde manda la verdura, de las judías verdes con jamón al pisto, con tiempo, macros y coste por ración."
+    },
+    "sopa": {
+      "slug": "sopas-y-cremas",
+      "title": "Sopas y cremas",
+      "lead": "{n} sopas y cremas, frías como el gazpacho o calientes como la sopa de ajo, con el coste estimado y los macros de cada ración."
+    },
+    "arroz": {
+      "slug": "recetas-de-arroz",
+      "title": "Recetas de arroz",
+      "lead": "{n} arroces: paellas, caldosos, al horno y salteados, con el tiempo que llevan, sus macros y su coste estimado."
+    },
+    "cuchara": {
+      "slug": "platos-de-cuchara",
+      "title": "Platos de cuchara",
+      "lead": "{n} guisos y potajes de los de toda la vida, de lentejas, garbanzos o alubias, con tiempo, macros y coste por ración."
+    },
+    "pasta": {
+      "slug": "recetas-de-pasta",
+      "title": "Recetas de pasta",
+      "lead": "{n} platos de pasta, de los macarrones gratinados a la carbonara, con su tiempo, sus macros y lo que cuesta cada ración."
+    },
+    "bocadillo": {
+      "slug": "bocadillos-y-sandwiches",
+      "title": "Bocadillos, sándwiches y tostas",
+      "lead": "{n} bocadillos, sándwiches, pitas y tostas para cenas sin complicaciones, con macros y coste estimado."
+    },
+    "huevo": {
+      "slug": "recetas-con-huevo",
+      "title": "Recetas con huevo",
+      "lead": "{n} tortillas, revueltos y huevos al plato, baratos y rápidos, con el tiempo, los macros y el coste de cada ración."
+    },
+    "masa": {
+      "slug": "empanadas-y-pizzas-caseras",
+      "title": "Empanadas, pizzas y masas caseras",
+      "lead": "{n} empanadas, pizzas, croquetas y otras masas hechas en casa, con tiempo de preparación, macros y coste estimado."
+    },
+    "curry": {
+      "slug": "recetas-de-curry",
+      "title": "Recetas de curry y tajín",
+      "lead": "{n} currys y tajines con mucha especia y mucha salsa, cada uno con su tiempo, sus macros y su coste por ración."
+    },
+    "salteado": {
+      "slug": "salteados-y-wok",
+      "title": "Salteados y recetas al wok",
+      "lead": "{n} salteados y woks que se hacen en una sola sartén, con tiempo, macros y coste estimado por ración."
+    },
+    "taco": {
+      "slug": "tacos-y-fajitas",
+      "title": "Tacos, fajitas y burritos",
+      "lead": "{n} tacos, fajitas, quesadillas y burritos para montar en casa, con macros y coste estimado por ración."
+    }
+  },
+  "cuisine": {
+    "española": {
+      "slug": "recetas-espanolas",
+      "title": "Recetas españolas tradicionales",
+      "lead": "{n} platos de la cocina española de siempre, con el tiempo que llevan, sus macros y un coste estimado por ración."
+    },
+    "asiática": {
+      "slug": "recetas-asiaticas",
+      "title": "Recetas asiáticas",
+      "lead": "{n} platos asiáticos fáciles de hacer en casa: woks, noodles, currys y boles de arroz, con tiempo, macros y coste."
+    },
+    "italiana": {
+      "slug": "recetas-italianas",
+      "title": "Recetas italianas",
+      "lead": "{n} platos italianos, de la pasta a la pizza, con tiempo de preparación, macros y coste estimado por ración."
+    },
+    "levantina": {
+      "slug": "recetas-de-oriente-medio",
+      "title": "Recetas de Oriente Medio",
+      "lead": "{n} platos de Oriente Medio, como hummus, shakshuka o tabulé, con su tiempo, sus macros y lo que cuesta la ración."
+    },
+    "griega": {
+      "slug": "recetas-griegas",
+      "title": "Recetas griegas",
+      "lead": "{n} platos griegos con mucho yogur, feta y verdura, cada uno con tiempo, macros y coste estimado."
+    },
+    "magrebí": {
+      "slug": "recetas-marroquies",
+      "title": "Recetas marroquíes y del Magreb",
+      "lead": "{n} tajines, cuscús y sopas del Magreb, con el tiempo que llevan, los macros y el coste estimado por ración."
+    },
+    "mexicana": {
+      "slug": "recetas-mexicanas",
+      "title": "Recetas mexicanas",
+      "lead": "{n} platos mexicanos para hacer en casa, de los tacos a los huevos rancheros, con macros y coste por ración."
+    },
+    "americana": {
+      "slug": "recetas-americanas",
+      "title": "Recetas americanas",
+      "lead": "{n} platos al estilo americano, como hamburguesas, alitas o macarrones con queso, con tiempo, macros y coste estimado."
+    },
+    "francesa": {
+      "slug": "recetas-francesas",
+      "title": "Recetas francesas",
+      "lead": "{n} platos franceses sencillos, con su tiempo de preparación, sus macros y un coste estimado por ración."
+    },
+    "portuguesa": {
+      "slug": "recetas-portuguesas",
+      "title": "Recetas portuguesas",
+      "lead": "{n} platos portugueses, con mucho bacalao y mucho arroz caldoso, cada uno con tiempo, macros y coste por ración."
+    },
+    "india": {
+      "slug": "recetas-indias",
+      "title": "Recetas indias",
+      "lead": "{n} platos indios, del tikka masala al dal de lentejas, con el tiempo, los macros y el coste estimado de cada ración."
+    }
+  },
+  "star": {
+    "garbanzo": {
+      "slug": "recetas-con-garbanzos",
+      "title": "Recetas con garbanzos",
+      "lead": "{n} platos con garbanzos, en potaje, en ensalada o al horno, con tiempo, macros y coste estimado por ración."
+    },
+    "berenjena": {
+      "slug": "recetas-con-berenjena",
+      "title": "Recetas con berenjena",
+      "lead": "{n} platos con berenjena, gratinada, rellena o asada, cada uno con su tiempo, sus macros y lo que cuesta la ración."
+    },
+    "alubia": {
+      "slug": "recetas-con-alubias",
+      "title": "Recetas con alubias",
+      "lead": "{n} platos con alubias blancas, pintas o rojas, con el tiempo que llevan, sus macros y el coste por ración."
+    },
+    "patata": {
+      "slug": "recetas-con-patata",
+      "title": "Recetas con patata",
+      "lead": "{n} platos donde la patata es la protagonista, baratos y de los que llenan, con tiempo, macros y coste estimado."
+    },
+    "lenteja": {
+      "slug": "recetas-con-lentejas",
+      "title": "Recetas con lentejas",
+      "lead": "{n} platos con lentejas, del guiso de siempre a la ensalada, con macros y un coste estimado por ración."
+    },
+    "atún": {
+      "slug": "recetas-con-atun",
+      "title": "Recetas con atún",
+      "lead": "{n} platos con atún, casi siempre de lata y de despensa, con su tiempo, sus macros y su coste por ración."
+    },
+    "queso": {
+      "slug": "recetas-con-queso",
+      "title": "Recetas con queso",
+      "lead": "{n} platos con el queso por delante, gratinado, fundido o en ensalada, con tiempo, macros y coste estimado."
+    },
+    "tomate": {
+      "slug": "recetas-con-tomate",
+      "title": "Recetas con tomate",
+      "lead": "{n} platos con el tomate como base, del gazpacho al salmorejo, con macros y coste estimado por ración."
+    },
+    "bacalao": {
+      "slug": "recetas-de-bacalao",
+      "title": "Recetas de bacalao",
+      "lead": "{n} maneras de preparar bacalao, al horno, en revuelto o en potaje, con tiempo, macros y coste por ración."
+    },
+    "gamba": {
+      "slug": "recetas-con-gambas",
+      "title": "Recetas con gambas",
+      "lead": "{n} platos con gambas, salteadas, con arroz o con pasta, cada uno con su tiempo, sus macros y su coste estimado."
+    },
+    "merluza": {
+      "slug": "recetas-de-merluza",
+      "title": "Recetas de merluza",
+      "lead": "{n} platos de merluza, un pescado suave y fácil de cocinar, con tiempo, macros y coste estimado por ración."
+    },
+    "cordero": {
+      "slug": "recetas-de-cordero",
+      "title": "Recetas de cordero",
+      "lead": "{n} platos de cordero, a la plancha, guisado o especiado, con el tiempo que llevan, sus macros y su coste."
+    },
+    "salmón": {
+      "slug": "recetas-de-salmon",
+      "title": "Recetas de salmón",
+      "lead": "{n} platos con salmón, al horno, a la plancha o en bol, con macros y un coste estimado por ración."
+    }
+  }
+}

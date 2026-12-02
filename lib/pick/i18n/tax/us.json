@@ -1,0 +1,193 @@
+{
+  "format": {
+    "casserole": {
+      "slug": "casserole-recipes",
+      "title": "Casserole recipes",
+      "lead": "{n} bubbling bakes and hotdishes you assemble, slide in the oven and serve from the pan, each with time, macros and estimated cost."
+    },
+    "skillet": {
+      "slug": "skillet-dinners",
+      "title": "Skillet dinners",
+      "lead": "{n} dinners cooked in one skillet on the stove, from blackened fish to pork chops. Minutes, macros and estimated cost on every one."
+    },
+    "pasta": {
+      "slug": "pasta-recipes",
+      "title": "Pasta recipes",
+      "lead": "{n} pasta dishes, from weeknight red sauce to baked mac and cheese, with cook time, macros and an estimated cost per serving."
+    },
+    "roast": {
+      "slug": "sheet-pan-dinners",
+      "title": "Sheet pan dinners and oven roasts",
+      "lead": "{n} sheet pan dinners, meatloaves and oven roasts where the oven does the work. Time, macros and estimated cost are listed."
+    },
+    "sandwich": {
+      "slug": "sandwich-recipes",
+      "title": "Sandwich recipes",
+      "lead": "{n} sandwiches, melts and sliders that count as a real meal, each with time, macros and estimated cost."
+    },
+    "fried": {
+      "slug": "fried-and-crispy-recipes",
+      "title": "Fried and crispy recipes",
+      "lead": "{n} crispy favorites: tenders, nuggets, fritters and breaded chops, pan-fried or oven-baked. Time, macros and estimated cost shown."
+    },
+    "soup": {
+      "slug": "soup-recipes",
+      "title": "Soup recipes",
+      "lead": "{n} soups and chowders that make a full meal, with cook time, macros and an estimated cost per serving."
+    },
+    "salad": {
+      "slug": "salad-recipes",
+      "title": "Salad recipes",
+      "lead": "{n} salads big enough to be lunch or dinner, with prep time, macros and estimated cost on each."
+    },
+    "taco": {
+      "slug": "taco-recipes",
+      "title": "Taco recipes",
+      "lead": "{n} taco night dishes built around tortillas and big flavor. Every recipe shows minutes, macros and estimated cost."
+    },
+    "rice": {
+      "slug": "rice-recipes",
+      "title": "Rice recipes",
+      "lead": "{n} rice bowls, skillets and risottos that stretch a little a long way, with time, macros and estimated cost per serving."
+    },
+    "stew": {
+      "slug": "stew-recipes",
+      "title": "Stew recipes",
+      "lead": "{n} stews and slow simmers for cold nights, most of them hands-off. Time, macros and estimated cost are on each recipe."
+    },
+    "eggs": {
+      "slug": "egg-dinner-recipes",
+      "title": "Egg dishes for any meal",
+      "lead": "{n} omelets, frittatas, scrambles and other egg dishes that work for lunch or dinner, with time, macros and estimated cost."
+    },
+    "grill": {
+      "slug": "grilling-recipes",
+      "title": "Grilling recipes",
+      "lead": "{n} recipes for the grill, from kabobs and brats to flank steak, with time, macros and estimated cost per serving."
+    },
+    "burger": {
+      "slug": "burger-recipes",
+      "title": "Burger recipes",
+      "lead": "{n} burgers to make at home, beef and otherwise, each with cook time, macros and an estimated cost."
+    },
+    "chili": {
+      "slug": "chili-recipes",
+      "title": "Chili recipes",
+      "lead": "{n} pots of chili and the things you make with it, like nachos and Frito pie. Time, macros and estimated cost included."
+    }
+  },
+  "cuisine": {
+    "american": {
+      "slug": "american-recipes",
+      "title": "Classic American recipes",
+      "lead": "{n} American classics, from meatloaf and pot pie to Cobb salad, with time, macros and estimated cost on every dish."
+    },
+    "italian-american": {
+      "slug": "italian-american-recipes",
+      "title": "Italian-American recipes",
+      "lead": "{n} red sauce favorites and weeknight pastas, the Italian-American way. Each one lists minutes, macros and estimated cost."
+    },
+    "tex-mex": {
+      "slug": "tex-mex-recipes",
+      "title": "Tex-Mex recipes",
+      "lead": "{n} Tex-Mex dinners: tacos, enchiladas, fajitas and plenty of cheese, with time, macros and estimated cost per serving."
+    },
+    "southern": {
+      "slug": "southern-recipes",
+      "title": "Southern recipes",
+      "lead": "{n} Southern comfort dishes with cook time, macros and estimated cost, so you know what you are getting into."
+    },
+    "midwest": {
+      "slug": "midwest-recipes",
+      "title": "Midwest recipes",
+      "lead": "{n} Midwest staples: hotdish, brats, noodle bakes and other potluck regulars. Time, macros and estimated cost are shown."
+    },
+    "new-england": {
+      "slug": "new-england-recipes",
+      "title": "New England recipes",
+      "lead": "{n} New England dishes, from clam chowder to baked cod and baked beans, each with time, macros and estimated cost."
+    },
+    "bbq": {
+      "slug": "bbq-recipes",
+      "title": "BBQ recipes",
+      "lead": "{n} barbecue dishes, mostly pulled pork, brisket and ribs you can make without a smoker. Time, macros and estimated cost listed."
+    },
+    "cajun": {
+      "slug": "cajun-recipes",
+      "title": "Cajun and Creole recipes",
+      "lead": "{n} Louisiana-style dishes with some heat, each with cook time, macros and an estimated cost per serving."
+    },
+    "southwest": {
+      "slug": "southwest-recipes",
+      "title": "Southwest recipes",
+      "lead": "{n} Southwest dishes heavy on green chile, black beans and corn, with time, macros and estimated cost on each."
+    }
+  },
+  "star": {
+    "ground-beef": {
+      "slug": "ground-beef-recipes",
+      "title": "Ground beef recipes",
+      "lead": "{n} ways to use a pack of ground beef: chili, sloppy joes, meatloaf, burgers and more, with time, macros and estimated cost."
+    },
+    "bean": {
+      "slug": "bean-recipes",
+      "title": "Bean recipes",
+      "lead": "{n} dishes where canned or dried beans do the heavy lifting. Cheap, filling, and each shows time, macros and estimated cost."
+    },
+    "shrimp": {
+      "slug": "shrimp-recipes",
+      "title": "Shrimp recipes",
+      "lead": "{n} shrimp dinners, most of them fast, with minutes, macros and an estimated cost per serving."
+    },
+    "egg": {
+      "slug": "recipes-with-eggs",
+      "title": "Recipes with eggs",
+      "lead": "{n} meals built on a carton of eggs, from huevos rancheros to quiche, with time, macros and estimated cost."
+    },
+    "vegetable": {
+      "slug": "veggie-dinners",
+      "title": "Veggie dinners",
+      "lead": "{n} dinners where vegetables are the main event, not the side. Time, macros and estimated cost are on every recipe."
+    },
+    "turkey": {
+      "slug": "turkey-recipes",
+      "title": "Turkey recipes",
+      "lead": "{n} turkey dishes for the rest of the year, ground turkey included, each with time, macros and estimated cost."
+    },
+    "steak": {
+      "slug": "steak-recipes",
+      "title": "Steak recipes",
+      "lead": "{n} steak dinners with cook time, macros and an estimated cost per serving, so you can see where it fits in the budget."
+    },
+    "sausage": {
+      "slug": "sausage-recipes",
+      "title": "Sausage recipes",
+      "lead": "{n} dinners with sausage, kielbasa or brats, in skillets, bakes and pasta. Time, macros and estimated cost shown."
+    },
+    "salmon": {
+      "slug": "salmon-recipes",
+      "title": "Salmon recipes",
+      "lead": "{n} salmon dinners, baked, glazed or blackened, each with minutes, macros and estimated cost."
+    },
+    "potato": {
+      "slug": "potato-recipes",
+      "title": "Potato recipes",
+      "lead": "{n} meals where the potato is the star: soups, bakes, loaded and twice baked. Time, macros and estimated cost included."
+    },
+    "cod": {
+      "slug": "cod-recipes",
+      "title": "Cod recipes",
+      "lead": "{n} simple cod dishes with cook time, macros and an estimated cost per serving."
+    },
+    "mushroom": {
+      "slug": "mushroom-recipes",
+      "title": "Mushroom recipes",
+      "lead": "{n} dishes that put mushrooms front and center, with time, macros and estimated cost on each."
+    },
+    "ham": {
+      "slug": "ham-recipes",
+      "title": "Ham recipes",
+      "lead": "{n} ham dishes, from glazed baked ham to sliders and noodle bakes, with time, macros and estimated cost."
+    }
+  }
+}

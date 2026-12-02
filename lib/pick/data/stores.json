@@ -1,0 +1,613 @@
+{
+ "us": [
+  {
+   "slug": "walmart",
+   "name": "Walmart",
+   "logo": "walmart"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi"
+  },
+  {
+   "slug": "kroger",
+   "name": "Kroger",
+   "logo": "kroger"
+  },
+  {
+   "slug": "target",
+   "name": "Target",
+   "logo": "target"
+  },
+  {
+   "slug": "safeway",
+   "name": "Safeway",
+   "logo": "safeway"
+  },
+  {
+   "slug": "publix",
+   "name": "Publix",
+   "logo": "publix"
+  },
+  {
+   "slug": "trader-joes",
+   "name": "Trader Joe's",
+   "logo": "traderjoes"
+  },
+  {
+   "slug": "costco",
+   "name": "Costco",
+   "logo": "costco"
+  },
+  {
+   "slug": "whole-foods",
+   "name": "Whole Foods",
+   "logo": "wholefoods"
+  },
+  {
+   "slug": "albertsons",
+   "name": "Albertsons",
+   "logo": "albertsons"
+  },
+  {
+   "slug": "h-e-b",
+   "name": "H-E-B",
+   "logo": "heb"
+  },
+  {
+   "slug": "meijer",
+   "name": "Meijer",
+   "logo": "meijer"
+  },
+  {
+   "slug": "sams-club",
+   "name": "Sam's Club",
+   "logo": "samsclub"
+  },
+  {
+   "slug": "food-lion",
+   "name": "Food Lion",
+   "logo": "foodlion"
+  },
+  {
+   "slug": "shoprite",
+   "name": "ShopRite",
+   "logo": "shoprite"
+  }
+ ],
+ "es": [
+  {
+   "slug": "mercadona",
+   "name": "Mercadona",
+   "logo": "mercadona"
+  },
+  {
+   "slug": "carrefour",
+   "name": "Carrefour",
+   "logo": "carrefour"
+  },
+  {
+   "slug": "lidl",
+   "name": "Lidl",
+   "logo": "lidl"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi"
+  },
+  {
+   "slug": "dia",
+   "name": "Dia",
+   "logo": "dia"
+  },
+  {
+   "slug": "eroski",
+   "name": "Eroski",
+   "logo": "eroski"
+  },
+  {
+   "slug": "alcampo",
+   "name": "Alcampo",
+   "logo": "alcampo"
+  },
+  {
+   "slug": "el-corte-ingles",
+   "name": "El Corte Inglés",
+   "logo": "elcorteingles"
+  },
+  {
+   "slug": "consum",
+   "name": "Consum",
+   "logo": "consum"
+  },
+  {
+   "slug": "caprabo",
+   "name": "Caprabo",
+   "logo": "caprabo"
+  },
+  {
+   "slug": "bonpreu",
+   "name": "Bonpreu",
+   "logo": "bonpreu"
+  },
+  {
+   "slug": "gadis",
+   "name": "Gadis",
+   "logo": "gadis"
+  },
+  {
+   "slug": "bm",
+   "name": "BM",
+   "logo": "bm"
+  },
+  {
+   "slug": "condis",
+   "name": "Condis",
+   "logo": "condis"
+  },
+  {
+   "slug": "spar",
+   "name": "Spar",
+   "logo": "spar"
+  }
+ ],
+ "uk": [
+  {
+   "slug": "tesco",
+   "name": "Tesco",
+   "logo": "tesco"
+  },
+  {
+   "slug": "sainsburys",
+   "name": "Sainsbury's",
+   "logo": "sainsburys"
+  },
+  {
+   "slug": "asda",
+   "name": "Asda",
+   "logo": "asda"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi"
+  },
+  {
+   "slug": "lidl",
+   "name": "Lidl",
+   "logo": "lidl"
+  },
+  {
+   "slug": "morrisons",
+   "name": "Morrisons",
+   "logo": "morrisons"
+  },
+  {
+   "slug": "waitrose",
+   "name": "Waitrose",
+   "logo": "waitrose"
+  },
+  {
+   "slug": "co-op",
+   "name": "Co-op",
+   "logo": "coop"
+  },
+  {
+   "slug": "iceland",
+   "name": "Iceland",
+   "logo": "iceland"
+  },
+  {
+   "slug": "m-and-s",
+   "name": "M&S",
+   "logo": "ms"
+  },
+  {
+   "slug": "ocado",
+   "name": "Ocado",
+   "logo": "ocado"
+  },
+  {
+   "slug": "spar",
+   "name": "Spar",
+   "logo": "spar"
+  },
+  {
+   "slug": "costco",
+   "name": "Costco",
+   "logo": "costco"
+  },
+  {
+   "slug": "b-and-m",
+   "name": "B&M",
+   "logo": "bandm"
+  },
+  {
+   "slug": "whole-foods",
+   "name": "Whole Foods",
+   "logo": "wholefoods"
+  }
+ ],
+ "au": [
+  {
+   "slug": "woolworths",
+   "name": "Woolworths",
+   "logo": "woolworths"
+  },
+  {
+   "slug": "coles",
+   "name": "Coles",
+   "logo": "coles"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi"
+  },
+  {
+   "slug": "iga",
+   "name": "IGA",
+   "logo": "iga"
+  },
+  {
+   "slug": "costco",
+   "name": "Costco",
+   "logo": "costco"
+  },
+  {
+   "slug": "harris-farm",
+   "name": "Harris Farm",
+   "logo": "harrisfarm"
+  },
+  {
+   "slug": "foodland",
+   "name": "Foodland",
+   "logo": "foodland"
+  },
+  {
+   "slug": "drakes",
+   "name": "Drakes",
+   "logo": "drakes"
+  },
+  {
+   "slug": "foodworks",
+   "name": "FoodWorks",
+   "logo": "foodworks"
+  },
+  {
+   "slug": "ritchies",
+   "name": "Ritchies",
+   "logo": "ritchies"
+  },
+  {
+   "slug": "spudshed",
+   "name": "Spudshed",
+   "logo": "spudshed"
+  },
+  {
+   "slug": "friendly-grocer",
+   "name": "Friendly Grocer",
+   "logo": "friendlygrocer"
+  },
+  {
+   "slug": "romeos",
+   "name": "Romeo's",
+   "logo": "romeos"
+  },
+  {
+   "slug": "fresh-and-save",
+   "name": "Fresh & Save",
+   "logo": "freshsave"
+  },
+  {
+   "slug": "hill-street",
+   "name": "Hill Street",
+   "logo": "hillstreet"
+  }
+ ],
+ "de": [
+  {
+   "slug": "rewe",
+   "name": "REWE",
+   "logo": "rewe"
+  },
+  {
+   "slug": "edeka",
+   "name": "EDEKA",
+   "logo": "edeka"
+  },
+  {
+   "slug": "lidl",
+   "name": "Lidl",
+   "logo": "lidl"
+  },
+  {
+   "slug": "aldi-sud",
+   "name": "ALDI Süd",
+   "logo": "aldi"
+  },
+  {
+   "slug": "kaufland",
+   "name": "Kaufland",
+   "logo": "kaufland"
+  },
+  {
+   "slug": "penny",
+   "name": "PENNY",
+   "logo": "penny"
+  },
+  {
+   "slug": "netto",
+   "name": "Netto",
+   "logo": "netto"
+  },
+  {
+   "slug": "globus",
+   "name": "Globus",
+   "logo": "globus"
+  },
+  {
+   "slug": "tegut",
+   "name": "tegut",
+   "logo": "tegut"
+  },
+  {
+   "slug": "aldi-nord",
+   "name": "ALDI Nord",
+   "logo": "aldi-nord"
+  },
+  {
+   "slug": "norma",
+   "name": "NORMA",
+   "logo": "norma"
+  },
+  {
+   "slug": "marktkauf",
+   "name": "Marktkauf",
+   "logo": "marktkauf"
+  },
+  {
+   "slug": "hit",
+   "name": "HIT",
+   "logo": "hit"
+  },
+  {
+   "slug": "combi",
+   "name": "Combi",
+   "logo": "combi"
+  },
+  {
+   "slug": "denns-biomarkt",
+   "name": "Denns BioMarkt",
+   "logo": "denns"
+  }
+ ],
+ "it": [
+  {
+   "slug": "conad",
+   "name": "Conad",
+   "logo": "conad"
+  },
+  {
+   "slug": "esselunga",
+   "name": "Esselunga",
+   "logo": "esselunga"
+  },
+  {
+   "slug": "coop",
+   "name": "Coop",
+   "logo": "coop-it"
+  },
+  {
+   "slug": "carrefour",
+   "name": "Carrefour",
+   "logo": "carrefour"
+  },
+  {
+   "slug": "lidl",
+   "name": "Lidl",
+   "logo": "lidl"
+  },
+  {
+   "slug": "eurospin",
+   "name": "Eurospin",
+   "logo": "eurospin"
+  },
+  {
+   "slug": "pam",
+   "name": "Pam",
+   "logo": "pam"
+  },
+  {
+   "slug": "despar",
+   "name": "Despar",
+   "logo": "despar"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi"
+  },
+  {
+   "slug": "md",
+   "name": "MD",
+   "logo": "md"
+  },
+  {
+   "slug": "penny",
+   "name": "PENNY",
+   "logo": "penny"
+  },
+  {
+   "slug": "bennet",
+   "name": "Bennet",
+   "logo": "bennet"
+  },
+  {
+   "slug": "iper",
+   "name": "Iper",
+   "logo": "iper"
+  },
+  {
+   "slug": "todis",
+   "name": "Todis",
+   "logo": "todis"
+  },
+  {
+   "slug": "tigros",
+   "name": "Tigros",
+   "logo": "tigros"
+  }
+ ],
+ "nl": [
+  {
+   "slug": "albert-heijn",
+   "name": "Albert Heijn",
+   "logo": "albertheijn"
+  },
+  {
+   "slug": "jumbo",
+   "name": "Jumbo",
+   "logo": "jumbo"
+  },
+  {
+   "slug": "lidl",
+   "name": "Lidl",
+   "logo": "lidl"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi-nord"
+  },
+  {
+   "slug": "plus",
+   "name": "PLUS",
+   "logo": "plus"
+  },
+  {
+   "slug": "dirk",
+   "name": "Dirk",
+   "logo": "dirk"
+  },
+  {
+   "slug": "hoogvliet",
+   "name": "Hoogvliet",
+   "logo": "hoogvliet"
+  },
+  {
+   "slug": "coop",
+   "name": "Coop",
+   "logo": "coop-nl"
+  },
+  {
+   "slug": "vomar",
+   "name": "Vomar",
+   "logo": "vomar"
+  },
+  {
+   "slug": "picnic",
+   "name": "Picnic",
+   "logo": "picnic"
+  },
+  {
+   "slug": "spar",
+   "name": "Spar",
+   "logo": "spar"
+  },
+  {
+   "slug": "dekamarkt",
+   "name": "DekaMarkt",
+   "logo": "dekamarkt"
+  },
+  {
+   "slug": "poiesz",
+   "name": "Poiesz",
+   "logo": "poiesz"
+  },
+  {
+   "slug": "crisp",
+   "name": "Crisp",
+   "logo": "crisp"
+  },
+  {
+   "slug": "boons-markt",
+   "name": "Boon's Markt",
+   "logo": "boons"
+  }
+ ],
+ "be": [
+  {
+   "slug": "delhaize",
+   "name": "Delhaize",
+   "logo": "delhaize"
+  },
+  {
+   "slug": "colruyt",
+   "name": "Colruyt",
+   "logo": "colruyt"
+  },
+  {
+   "slug": "carrefour",
+   "name": "Carrefour",
+   "logo": "carrefour"
+  },
+  {
+   "slug": "aldi",
+   "name": "Aldi",
+   "logo": "aldi-nord"
+  },
+  {
+   "slug": "lidl",
+   "name": "Lidl",
+   "logo": "lidl"
+  },
+  {
+   "slug": "albert-heijn",
+   "name": "Albert Heijn",
+   "logo": "albertheijn"
+  },
+  {
+   "slug": "okay",
+   "name": "OKay",
+   "logo": "okay"
+  },
+  {
+   "slug": "intermarche",
+   "name": "Intermarché",
+   "logo": "intermarche"
+  },
+  {
+   "slug": "spar",
+   "name": "Spar",
+   "logo": "spar"
+  },
+  {
+   "slug": "jumbo",
+   "name": "Jumbo",
+   "logo": "jumbo"
+  },
+  {
+   "slug": "cora",
+   "name": "Cora",
+   "logo": "cora"
+  },
+  {
+   "slug": "match",
+   "name": "Match",
+   "logo": "match"
+  },
+  {
+   "slug": "alvo",
+   "name": "Alvo",
+   "logo": "alvo"
+  },
+  {
+   "slug": "louis-delhaize",
+   "name": "Louis Delhaize",
+   "logo": "louisdelhaize"
+  }
+ ]
+}

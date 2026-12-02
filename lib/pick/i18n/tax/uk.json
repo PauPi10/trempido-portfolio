@@ -1,0 +1,203 @@
+{
+  "format": {
+    "pasta": {
+      "slug": "pasta-recipes",
+      "title": "Pasta recipes",
+      "lead": "{n} pasta dishes for midweek, from a quick carbonara to a proper bake, with cooking time, macros and estimated cost per serving."
+    },
+    "sandwich": {
+      "slug": "sandwich-recipes",
+      "title": "Sandwiches and toasties",
+      "lead": "{n} sandwiches, toasties, butties and things on toast that count as a meal, each with time, macros and estimated cost."
+    },
+    "curry": {
+      "slug": "curry-recipes",
+      "title": "Curry recipes",
+      "lead": "{n} curries to make at home instead of ringing the takeaway, mild to hot. Time, macros and estimated cost are on every one."
+    },
+    "stew": {
+      "slug": "stew-recipes",
+      "title": "Stews and casseroles",
+      "lead": "{n} stews, casseroles and slow cooker pots for cold evenings, with cooking time, macros and estimated cost per serving."
+    },
+    "roast": {
+      "slug": "roast-dinners",
+      "title": "Roast dinners and traybakes",
+      "lead": "{n} roasts and traybakes where the oven does the work, from Sunday joints to midweek chicken thighs. Time, macros and estimated cost shown."
+    },
+    "salad": {
+      "slug": "salad-recipes",
+      "title": "Salad recipes",
+      "lead": "{n} salads substantial enough for lunch or tea, with prep time, macros and estimated cost on each."
+    },
+    "bake": {
+      "slug": "oven-bake-recipes",
+      "title": "Oven bake recipes",
+      "lead": "{n} bakes that go from oven to table in one dish, cauliflower cheese and moussaka included. Time, macros and estimated cost listed."
+    },
+    "fried": {
+      "slug": "fry-up-recipes",
+      "title": "Fry-ups and crispy favourites",
+      "lead": "{n} fry-ups and crispy things from the frying pan: goujons, schnitzel, bubble and squeak. Each shows time, macros and estimated cost."
+    },
+    "pie": {
+      "slug": "pie-recipes",
+      "title": "Pie recipes",
+      "lead": "{n} savoury pies, pastry-topped and mash-topped, with cooking time, macros and an estimated cost per serving."
+    },
+    "soup": {
+      "slug": "soup-recipes",
+      "title": "Soup recipes",
+      "lead": "{n} soups that make a meal with a bit of bread, each with cooking time, macros and estimated cost."
+    },
+    "wrap": {
+      "slug": "wrap-recipes",
+      "title": "Wraps, fajitas and kebabs",
+      "lead": "{n} wraps, fajitas, quesadillas and homemade kebabs, with time, macros and estimated cost per serving."
+    },
+    "rice": {
+      "slug": "rice-recipes",
+      "title": "Rice recipes",
+      "lead": "{n} rice dishes, from risotto and biryani to special fried rice, with cooking time, macros and estimated cost."
+    },
+    "fish": {
+      "slug": "fish-suppers",
+      "title": "Fish suppers",
+      "lead": "{n} fish dinners in the British style, chippy classics and lighter baked fillets alike. Time, macros and estimated cost on each."
+    },
+    "eggs": {
+      "slug": "egg-recipes",
+      "title": "Egg recipes",
+      "lead": "{n} egg dishes for brunch, lunch or a quick tea, from eggs Benedict to egg and chips, with time, macros and estimated cost."
+    },
+    "grill": {
+      "slug": "grilled-dinners",
+      "title": "Grilled dinners",
+      "lead": "{n} dinners from under the grill: chops, gammon, steak and skewers, each with time, macros and estimated cost."
+    },
+    "noodles": {
+      "slug": "noodle-recipes",
+      "title": "Noodle recipes",
+      "lead": "{n} noodle dishes, from chow mein to ramen and laksa, with cooking time, macros and an estimated cost per serving."
+    },
+    "jacket": {
+      "slug": "jacket-potato-recipes",
+      "title": "Jacket potato recipes",
+      "lead": "{n} jacket potatoes with fillings that go beyond beans and cheese, though that one is here too. Time, macros and estimated cost shown."
+    },
+    "stirfry": {
+      "slug": "stir-fry-recipes",
+      "title": "Stir-fry recipes",
+      "lead": "{n} stir-fries for busy evenings, with minutes, macros and estimated cost on every recipe."
+    }
+  },
+  "cuisine": {
+    "british": {
+      "slug": "british-recipes",
+      "title": "British recipes",
+      "lead": "{n} British classics, from pies and roasts to things on toast, each with cooking time, macros and estimated cost."
+    },
+    "italian": {
+      "slug": "italian-recipes",
+      "title": "Italian recipes",
+      "lead": "{n} Italian dishes: pasta, risotto and a few bakes, with time, macros and estimated cost per serving."
+    },
+    "indian": {
+      "slug": "indian-recipes",
+      "title": "Indian recipes",
+      "lead": "{n} Indian dishes, curry house favourites and simpler home-style ones, with time, macros and estimated cost on each."
+    },
+    "mediterranean": {
+      "slug": "mediterranean-recipes",
+      "title": "Mediterranean recipes",
+      "lead": "{n} Mediterranean dishes with plenty of olive oil, feta and veg. Each recipe lists time, macros and estimated cost."
+    },
+    "american": {
+      "slug": "american-recipes",
+      "title": "American recipes",
+      "lead": "{n} American-style dishes: sticky ribs, Cajun chicken, subs and loaded skins, with time, macros and estimated cost."
+    },
+    "chinese": {
+      "slug": "chinese-recipes",
+      "title": "Chinese recipes",
+      "lead": "{n} Chinese takeaway favourites cooked at home, each with cooking time, macros and an estimated cost per serving."
+    },
+    "mexican": {
+      "slug": "mexican-recipes",
+      "title": "Mexican recipes",
+      "lead": "{n} Mexican-style dinners: fajitas, tacos, quesadillas and more, with time, macros and estimated cost shown."
+    },
+    "thai": {
+      "slug": "thai-recipes",
+      "title": "Thai recipes",
+      "lead": "{n} Thai dishes, curries and stir-fries mostly, with cooking time, macros and estimated cost on every one."
+    },
+    "middle-eastern": {
+      "slug": "middle-eastern-recipes",
+      "title": "Middle Eastern recipes",
+      "lead": "{n} Middle Eastern dishes, from shawarma and kofta to shakshuka and tagine, with time, macros and estimated cost."
+    },
+    "french": {
+      "slug": "french-recipes",
+      "title": "French recipes",
+      "lead": "{n} French dishes that are easier than they sound, each with cooking time, macros and estimated cost per serving."
+    },
+    "japanese": {
+      "slug": "japanese-recipes",
+      "title": "Japanese recipes",
+      "lead": "{n} Japanese-style dishes for a weeknight, with minutes, macros and estimated cost listed."
+    }
+  },
+  "star": {
+    "eggs": {
+      "slug": "recipes-with-eggs",
+      "title": "Recipes with eggs",
+      "lead": "{n} meals that start with a box of eggs, from dippy eggs to egg curry, with time, macros and estimated cost."
+    },
+    "beef mince": {
+      "slug": "beef-mince-recipes",
+      "title": "Beef mince recipes",
+      "lead": "{n} ways to use a pack of beef mince beyond spag bol, each with cooking time, macros and estimated cost per serving."
+    },
+    "chicken breast": {
+      "slug": "chicken-breast-recipes",
+      "title": "Chicken breast recipes",
+      "lead": "{n} dinners that use chicken breast, with cooking time, macros and estimated cost on each."
+    },
+    "bacon": {
+      "slug": "bacon-recipes",
+      "title": "Bacon recipes",
+      "lead": "{n} dishes where bacon does the talking, from a bacon butty to carbonara, with time, macros and estimated cost."
+    },
+    "chicken thighs": {
+      "slug": "chicken-thigh-recipes",
+      "title": "Chicken thigh recipes",
+      "lead": "{n} chicken thigh dinners, the cheaper and juicier cut. Time, macros and estimated cost are shown on each."
+    },
+    "prawns": {
+      "slug": "prawn-recipes",
+      "title": "Prawn recipes",
+      "lead": "{n} prawn dishes, most of them quick, with minutes, macros and an estimated cost per serving."
+    },
+    "mushrooms": {
+      "slug": "mushroom-recipes",
+      "title": "Mushroom recipes",
+      "lead": "{n} dishes that put mushrooms front and centre, with time, macros and estimated cost listed."
+    },
+    "ham": {
+      "slug": "ham-recipes",
+      "title": "Ham recipes",
+      "lead": "{n} things to do with ham, from pea and ham soup to a proper toastie, with time, macros and estimated cost."
+    },
+    "stewing beef": {
+      "slug": "stewing-beef-recipes",
+      "title": "Stewing beef recipes",
+      "lead": "{n} low and slow dishes for a pack of stewing beef: stews, pies and curries, with time, macros and estimated cost."
+    },
+    "salmon": {
+      "slug": "salmon-recipes",
+      "title": "Salmon recipes",
+      "lead": "{n} salmon dinners with cooking time, macros and an estimated cost per serving."
+    }
+  }
+}

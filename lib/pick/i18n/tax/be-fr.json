@@ -1,0 +1,173 @@
+{
+  "format": {
+    "vlees": {
+      "slug": "plats-de-viande",
+      "title": "Plats de viande",
+      "lead": "{n} plats où la viande tient le premier rôle, du steak aux boulettes, avec temps, macros et coût estimé par portion."
+    },
+    "brood": {
+      "slug": "tartines-et-sandwichs",
+      "title": "Tartines et sandwichs",
+      "lead": "{n} tartines, sandwichs, pitas et autres repas à base de pain, vite prêts, avec le coût estimé par portion."
+    },
+    "soep": {
+      "slug": "recettes-de-soupes",
+      "title": "Recettes de soupes",
+      "lead": "{n} soupes et potages qui font un vrai repas, avec le temps de préparation, les macros et le coût estimé."
+    },
+    "stoofpot": {
+      "slug": "plats-mijotes",
+      "title": "Plats mijotés",
+      "lead": "{n} carbonades, ragoûts et autres plats qui mijotent tranquillement, avec temps total, macros et coût par portion."
+    },
+    "ovenschotel": {
+      "slug": "gratins",
+      "title": "Gratins et plats gratinés",
+      "lead": "{n} gratins et plats gratinés à glisser au four, chacun avec son temps, ses calories et son coût estimé."
+    },
+    "pasta": {
+      "slug": "recettes-de-pates",
+      "title": "Recettes de pâtes",
+      "lead": "{n} plats de pâtes pour le midi ou le soir, avec le temps de cuisson, les macros et le coût estimé par portion."
+    },
+    "salade": {
+      "slug": "recettes-de-salades",
+      "title": "Recettes de salades",
+      "lead": "{n} salades complètes qui tiennent lieu de repas, avec calories, protéines et coût estimé par portion."
+    },
+    "groente": {
+      "slug": "plats-de-legumes",
+      "title": "Plats de légumes",
+      "lead": "{n} plats où les légumes sont au centre de l'assiette, avec temps de préparation, macros et coût estimé."
+    },
+    "vis": {
+      "slug": "plats-de-poisson",
+      "title": "Plats de poisson",
+      "lead": "{n} plats de poisson simples à préparer, avec le temps, les macros et le coût estimé par portion."
+    },
+    "rijst": {
+      "slug": "plats-de-riz",
+      "title": "Plats de riz",
+      "lead": "{n} plats autour du riz et des céréales, du pilaf au bibimbap, avec temps, macros et coût estimé."
+    },
+    "curry": {
+      "slug": "recettes-de-curry",
+      "title": "Recettes de curry",
+      "lead": "{n} currys doux ou relevés, à la viande, au poisson ou aux légumes, avec temps et coût estimé par portion."
+    },
+    "ei": {
+      "slug": "plats-aux-oeufs",
+      "title": "Plats aux œufs",
+      "lead": "{n} omelettes, frittatas et autres plats aux œufs, rapides et pas chers, avec macros et coût estimé."
+    },
+    "wok": {
+      "slug": "recettes-au-wok",
+      "title": "Recettes au wok",
+      "lead": "{n} sautés et plats de nouilles au wok, prêts en un rien de temps, avec macros et coût estimé par portion."
+    },
+    "aardappel": {
+      "slug": "plats-de-pommes-de-terre",
+      "title": "Plats de pommes de terre",
+      "lead": "{n} plats où la pomme de terre fait le repas, des röstis aux grenailles, avec temps et coût estimé."
+    },
+    "friet": {
+      "slug": "plats-avec-frites",
+      "title": "Plats avec frites",
+      "lead": "{n} assiettes comme à la friterie, du steak-frites à l'américain, avec temps, calories et coût estimé."
+    }
+  },
+  "cuisine": {
+    "belgisch": {
+      "slug": "cuisine-belge",
+      "title": "Cuisine belge",
+      "lead": "{n} recettes de chez nous, des chicons au gratin aux boulettes sauce tomate, avec temps, macros et coût estimé."
+    },
+    "italiaans": {
+      "slug": "recettes-italiennes",
+      "title": "Recettes italiennes",
+      "lead": "{n} recettes italiennes, pâtes, risottos et gratins compris, avec le temps et le coût estimé par portion."
+    },
+    "aziatisch": {
+      "slug": "recettes-asiatiques",
+      "title": "Recettes asiatiques",
+      "lead": "{n} recettes d'inspiration asiatique, des nouilles sautées aux bols de riz, avec macros et coût estimé."
+    },
+    "frans": {
+      "slug": "recettes-francaises",
+      "title": "Recettes françaises",
+      "lead": "{n} classiques de la cuisine française, avec temps de préparation, calories et coût estimé par portion."
+    },
+    "turks": {
+      "slug": "recettes-turques",
+      "title": "Recettes turques",
+      "lead": "{n} recettes turques à faire à la maison, avec le temps, les macros et le coût estimé de chaque portion."
+    },
+    "marokkaans": {
+      "slug": "recettes-marocaines",
+      "title": "Recettes marocaines",
+      "lead": "{n} recettes marocaines, tajines et semoule en tête, avec temps de cuisson, macros et coût estimé."
+    },
+    "indiaas": {
+      "slug": "recettes-indiennes",
+      "title": "Recettes indiennes",
+      "lead": "{n} recettes indiennes, currys, dals et biryanis, avec le temps, les macros et le coût estimé par portion."
+    },
+    "grieks": {
+      "slug": "recettes-grecques",
+      "title": "Recettes grecques",
+      "lead": "{n} recettes grecques ensoleillées, avec temps de préparation, calories et coût estimé par portion."
+    },
+    "mexicaans": {
+      "slug": "recettes-mexicaines",
+      "title": "Recettes mexicaines",
+      "lead": "{n} recettes mexicaines et tex-mex, avec le temps, les macros et le coût estimé de chaque portion."
+    },
+    "midden-oosten": {
+      "slug": "recettes-du-moyen-orient",
+      "title": "Recettes du Moyen-Orient",
+      "lead": "{n} recettes du Moyen-Orient, houmous, falafels et compagnie, avec temps, macros et coût estimé."
+    }
+  },
+  "star": {
+    "gehakt": {
+      "slug": "recettes-avec-du-hache",
+      "title": "Recettes avec du haché",
+      "lead": "{n} recettes à base de viande hachée, boulettes, burgers ou hachis, avec temps, macros et coût estimé."
+    },
+    "aardappel": {
+      "slug": "recettes-avec-des-pommes-de-terre",
+      "title": "Recettes avec des pommes de terre",
+      "lead": "{n} recettes dont la pomme de terre est l'ingrédient principal, avec temps, calories et coût estimé."
+    },
+    "tomaat": {
+      "slug": "recettes-a-la-tomate",
+      "title": "Recettes à la tomate",
+      "lead": "{n} recettes où la tomate donne le ton, en soupe, en sauce ou en salade, avec macros et coût estimé."
+    },
+    "spinazie": {
+      "slug": "recettes-aux-epinards",
+      "title": "Recettes aux épinards",
+      "lead": "{n} recettes aux épinards, frais ou surgelés, avec le temps, les macros et le coût estimé par portion."
+    },
+    "aubergine": {
+      "slug": "recettes-aubergine",
+      "title": "Recettes à l'aubergine",
+      "lead": "{n} recettes autour de l'aubergine, rôtie, farcie ou mijotée, avec temps et coût estimé par portion."
+    },
+    "groenten": {
+      "slug": "recettes-aux-legumes",
+      "title": "Recettes aux légumes",
+      "lead": "{n} recettes qui mélangent plusieurs légumes dans le même plat, avec temps, macros et coût estimé."
+    },
+    "witloof": {
+      "slug": "recettes-aux-chicons",
+      "title": "Recettes aux chicons",
+      "lead": "{n} recettes aux chicons, crus, braisés ou au gratin, avec temps de préparation, macros et coût estimé."
+    },
+    "zalm": {
+      "slug": "recettes-de-saumon",
+      "title": "Recettes de saumon",
+      "lead": "{n} recettes de saumon, au four, à la poêle ou en salade, avec temps, protéines et coût estimé."
+    }
+  }
+}

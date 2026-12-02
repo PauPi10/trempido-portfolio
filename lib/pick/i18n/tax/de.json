@@ -1,0 +1,168 @@
+{
+  "format": {
+    "fleisch": {
+      "slug": "fleischgerichte",
+      "title": "Fleischgerichte",
+      "lead": "{n} Gerichte, bei denen das Fleisch die Hauptrolle spielt, von Schnitzel und Frikadellen bis Hähnchen vom Blech. Zeit, Kosten und Nährwerte stehen dabei."
+    },
+    "nudeln": {
+      "slug": "nudelgerichte",
+      "title": "Nudelgerichte und Pasta-Rezepte",
+      "lead": "{n} Nudelgerichte von Cacio e pepe bis Käsespätzle, jedes mit Zubereitungszeit, geschätzten Kosten pro Portion und Nährwerten."
+    },
+    "teig": {
+      "slug": "pizza-flammkuchen-und-teiggerichte",
+      "title": "Pizza, Flammkuchen und Teiggerichte",
+      "lead": "{n} Rezepte rund um Teig: Pizza, Flammkuchen, Börek, Quiche, Knödel und Pfannkuchen. Mit Zeit, geschätzten Kosten und Nährwerten."
+    },
+    "suppe": {
+      "slug": "suppen-rezepte",
+      "title": "Suppen-Rezepte",
+      "lead": "{n} Suppen von der klaren Brühe bis zur Cremesuppe. Bei jeder siehst du, wie lange sie dauert, was sie etwa kostet und was drinsteckt."
+    },
+    "salat": {
+      "slug": "salat-rezepte",
+      "title": "Salat-Rezepte zum Sattessen",
+      "lead": "{n} Salate und Bowls, die als ganze Mahlzeit durchgehen, mit Kalorien, Eiweiß und geschätzten Kosten pro Portion."
+    },
+    "brot": {
+      "slug": "belegte-brote-burger-und-sandwiches",
+      "title": "Belegte Brote, Burger und Sandwiches",
+      "lead": "{n} Ideen fürs Abendbrot und für die schnelle Stulle: belegte Brote, Burger, Sandwiches und Toast, mit Zeit und geschätzten Kosten."
+    },
+    "pfanne": {
+      "slug": "pfannengerichte",
+      "title": "Pfannengerichte",
+      "lead": "{n} Gerichte aus einer Pfanne oder dem Wok, wenig Abwasch inklusive. Zubereitungszeit, Nährwerte und geschätzte Kosten stehen bei jedem Rezept."
+    },
+    "eintopf": {
+      "slug": "eintopf-rezepte",
+      "title": "Eintopf-Rezepte",
+      "lead": "{n} Eintöpfe und Schmorgerichte aus einem Topf, vom Linseneintopf bis zum Chili. Mit Zeit, geschätzten Kosten pro Portion und Nährwerten."
+    },
+    "gemüse": {
+      "slug": "gemuesegerichte",
+      "title": "Gemüsegerichte",
+      "lead": "{n} Gerichte, in denen Gemüse den Ton angibt, aus Pfanne und Ofen. Kalorien, Eiweiß und geschätzte Kosten siehst du bei jedem."
+    },
+    "auflauf": {
+      "slug": "auflauf-rezepte",
+      "title": "Auflauf-Rezepte",
+      "lead": "{n} Aufläufe, Gratins und Überbackenes aus dem Ofen, von Lasagne bis Kartoffelauflauf. Mit Zeit, Nährwerten und geschätzten Kosten."
+    },
+    "reis": {
+      "slug": "reisgerichte",
+      "title": "Reisgerichte",
+      "lead": "{n} Reisgerichte von gebratenem Reis bis Biryani. Zu jedem gibt es Zubereitungszeit, Nährwerte und geschätzte Kosten pro Portion."
+    },
+    "kartoffel": {
+      "slug": "kartoffelgerichte",
+      "title": "Kartoffelgerichte",
+      "lead": "{n} Kartoffelgerichte von Bratkartoffeln bis Kartoffelpuffer, günstig und sättigend. Zeit, Kosten und Nährwerte stehen dabei."
+    },
+    "curry": {
+      "slug": "curry-rezepte",
+      "title": "Curry-Rezepte",
+      "lead": "{n} Currys mit Hähnchen, Fisch, Gemüse oder Kichererbsen, jeweils mit Zubereitungszeit, geschätzten Kosten und Nährwerten pro Portion."
+    },
+    "ei": {
+      "slug": "eiergerichte",
+      "title": "Eiergerichte",
+      "lead": "{n} Eiergerichte von Rührei und Omelett bis Shakshuka: schnell gemacht und günstig. Mit Zeit, Kalorien, Eiweiß und geschätzten Kosten."
+    },
+    "wrap": {
+      "slug": "wraps-tacos-und-burritos",
+      "title": "Wraps, Tacos und Burritos",
+      "lead": "{n} Rezepte zum Rollen und Füllen: Wraps, Tacos, Burritos, Fajitas und Quesadillas. Zeit, Nährwerte und geschätzte Kosten inklusive."
+    }
+  },
+  "cuisine": {
+    "deutsch": {
+      "slug": "deutsche-kueche",
+      "title": "Deutsche Küche: Hausmannskost und Alltagsrezepte",
+      "lead": "{n} Rezepte, wie sie in Deutschland auf den Tisch kommen, von Hausmannskost bis Abendbrot. Mit Zeit, geschätzten Kosten und Nährwerten."
+    },
+    "italienisch": {
+      "slug": "italienische-rezepte",
+      "title": "Italienische Rezepte",
+      "lead": "{n} italienische Gerichte von Pasta und Pizza bis Risotto, jedes mit Zubereitungszeit, geschätzten Kosten pro Portion und Nährwerten."
+    },
+    "asiatisch": {
+      "slug": "asiatische-rezepte",
+      "title": "Asiatische Rezepte",
+      "lead": "{n} asiatische Gerichte aus Wok, Topf und Pfanne: gebratene Nudeln, Currys und Bowls. Zeit, Kosten und Nährwerte siehst du bei jedem."
+    },
+    "türkisch": {
+      "slug": "tuerkische-rezepte",
+      "title": "Türkische Rezepte",
+      "lead": "{n} türkische Gerichte von Börek und Köfte bis Bulgurpfanne. Bei jedem stehen Zubereitungszeit, Nährwerte und geschätzte Kosten."
+    },
+    "orientalisch": {
+      "slug": "orientalische-rezepte",
+      "title": "Orientalische Rezepte",
+      "lead": "{n} orientalische Gerichte mit Couscous, Kichererbsen und Tahini, von Falafel bis Tajine. Mit Zeit, geschätzten Kosten und Nährwerten."
+    },
+    "indisch": {
+      "slug": "indische-rezepte",
+      "title": "Indische Rezepte",
+      "lead": "{n} indische Gerichte, vor allem Currys mit Reis, alltagstauglich gewürzt. Zubereitungszeit, Kosten pro Portion und Nährwerte stehen dabei."
+    },
+    "amerikanisch": {
+      "slug": "amerikanische-rezepte",
+      "title": "Amerikanische Rezepte",
+      "lead": "{n} amerikanische Klassiker von Cheeseburger bis Mac and Cheese zum Selberkochen, mit Kalorien, Eiweiß und geschätzten Kosten."
+    },
+    "mexikanisch": {
+      "slug": "mexikanische-rezepte",
+      "title": "Mexikanische Rezepte",
+      "lead": "{n} mexikanisch inspirierte Gerichte mit Bohnen, Mais und Tortillas. Bei jedem siehst du Zeit, Nährwerte und geschätzte Kosten pro Portion."
+    },
+    "griechisch": {
+      "slug": "griechische-rezepte",
+      "title": "Griechische Rezepte",
+      "lead": "{n} griechische Gerichte mit Feta, Zaziki und Ofenkartoffeln, von Gyros-Pfanne bis Bifteki. Mit Zeit, Kosten und Nährwerten."
+    }
+  },
+  "star": {
+    "hackfleisch": {
+      "slug": "hackfleisch-rezepte",
+      "title": "Hackfleisch-Rezepte",
+      "lead": "{n} Rezepte mit Hackfleisch von Frikadellen bis Chili con Carne. Zubereitungszeit, geschätzte Kosten und Nährwerte stehen bei jedem."
+    },
+    "kartoffel": {
+      "slug": "rezepte-mit-kartoffeln",
+      "title": "Rezepte mit Kartoffeln",
+      "lead": "{n} Rezepte, in denen die Kartoffel die Hauptzutat ist, vom Gratin bis zum Kartoffelsalat. Mit Zeit, Kosten pro Portion und Nährwerten."
+    },
+    "ei": {
+      "slug": "rezepte-mit-ei",
+      "title": "Rezepte mit Ei",
+      "lead": "{n} Rezepte mit Ei als Hauptzutat, herzhaft und süß, von Strammer Max bis Kaiserschmarrn. Zeit, Nährwerte und geschätzte Kosten inklusive."
+    },
+    "käse": {
+      "slug": "rezepte-mit-kaese",
+      "title": "Rezepte mit Käse",
+      "lead": "{n} Gerichte, bei denen Käse die Hauptsache ist, von Käsespätzle bis Quesadillas. Mit Zubereitungszeit, Kalorien und geschätzten Kosten."
+    },
+    "seelachs": {
+      "slug": "seelachs-rezepte",
+      "title": "Seelachs-Rezepte",
+      "lead": "{n} Rezepte mit Seelachs, vom Backfisch bis zur Fischpfanne: günstiger Fisch für den Alltag, mit Zeit, Kosten und Nährwerten."
+    },
+    "spinat": {
+      "slug": "spinat-rezepte",
+      "title": "Spinat-Rezepte",
+      "lead": "{n} Rezepte mit Spinat, zu Nudeln, Kartoffeln oder im Börek. Bei jedem stehen Zubereitungszeit, Nährwerte und geschätzte Kosten pro Portion."
+    },
+    "thunfisch": {
+      "slug": "thunfisch-rezepte",
+      "title": "Thunfisch-Rezepte",
+      "lead": "{n} Rezepte mit Thunfisch aus der Dose, für Nudeln, Salat, Wrap und Pizza. Mit Zeit, Eiweiß pro Portion und geschätzten Kosten."
+    },
+    "lachs": {
+      "slug": "lachs-rezepte",
+      "title": "Lachs-Rezepte",
+      "lead": "{n} Rezepte mit Lachs aus Ofen und Pfanne, mit Kartoffeln, Nudeln oder Reis. Zeit, Nährwerte und geschätzte Kosten siehst du sofort."
+    }
+  }
+}

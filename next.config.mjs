@@ -8,6 +8,16 @@
 const KARI_HOSTS = ['karicoach.app', 'www.karicoach.app']
 const TREMPIDO_HOSTS = ['www.trempido.com', 'trempido.com']
 
+// Pick lives on its own domain, https://pickplanner.com. Internally every
+// country edition is app/(pick)/pick/[loc]/…; the host rewrite serves the US
+// edition at the root and the others under /uk, /es, /de… The old
+// trempido.com/pick/* URLs (and the App Store's legal links) 301 there.
+const PICK_HOST = 'pickplanner.com'
+const PICK_HOSTS = [PICK_HOST, `www.${PICK_HOST}`]
+const PICK_LOCS = 'uk|au|es|de|it|nl|be-fr|be'
+const PICK_ROOT_EDITION = 'es'
+const PICK = `https://${PICK_HOST}`
+
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
@@ -51,6 +61,38 @@ const nextConfig = {
         permanent: true,
       },
 
+      // www.pickplanner.com → apex
+      { source: '/:path*', has: [{ type: 'host', value: PICK_HOSTS[1] }], destination: `${PICK}/:path*`, permanent: true },
+      // Until the US edition is live (PUBLISHED in lib/pick/site.ts), the root
+      // of the domain sends visitors to the first published edition. Temporary
+      // on purpose: "/" becomes the English home later.
+      ...PICK_HOSTS.map((host) => ({ source: '/', has: [{ type: 'host', value: host }], destination: `/${PICK_ROOT_EDITION}`, permanent: false })),
+      // on pickplanner.com the internal tree is never a public URL
+      { source: '/pick/us', has: [{ type: 'host', value: PICK_HOST }], destination: `${PICK}/`, permanent: true },
+      { source: '/pick/us/:path*', has: [{ type: 'host', value: PICK_HOST }], destination: `${PICK}/:path*`, permanent: true },
+      { source: '/pick/:path*', has: [{ type: 'host', value: PICK_HOST }], destination: `${PICK}/:path*`, permanent: true },
+      { source: '/pick', has: [{ type: 'host', value: PICK_HOST }], destination: `${PICK}/`, permanent: true },
+
+      // trempido.com/pick/* → pickplanner.com, old URL shapes mapped to the new ones
+      ...TREMPIDO_HOSTS.flatMap((host) => {
+        const r = (source, destination) => ({ source, has: [{ type: 'host', value: host }], destination: `${PICK}${destination}`, permanent: true })
+        return [
+          r('/pick', '/'),
+          r('/pick/es', '/es'),
+          r('/pick/es/recetas', '/es/recetas'),
+          r('/pick/es/recetas/:slug', '/es/recetas/:slug'),
+          r('/pick/es/colecciones/:slug', '/es/ideas'),
+          r('/pick/es/supermercados/:slug', '/es/menu-semanal/:slug'),
+          r('/pick/es/:doc(privacidad|terminos|aviso-legal)', '/es/:doc'),
+          r('/pick/recipes', '/recipes'),
+          r('/pick/recipes/:slug', '/recipes/:slug'),
+          r('/pick/collections/:slug', '/meal-ideas'),
+          r('/pick/supermarkets/:slug', '/meal-plans/:slug'),
+          r('/pick/llms.txt', '/llms.txt'),
+          r('/pick/:path*', '/:path*'),
+        ]
+      }),
+
       // trempido.com/kari/* moved permanently to the new domain
       ...TREMPIDO_HOSTS.flatMap((host) => [
         {
@@ -71,6 +113,20 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // pickplanner.com: US edition at the root, the others under their prefix
+        ...PICK_HOSTS.flatMap((host) => {
+          const w = (source, destination) => ({ source, has: [{ type: 'host', value: host }], destination })
+          return [
+            w('/', '/pick/us'),
+            w('/sitemap.xml', '/pick-meta/sitemap.xml'),
+            w('/robots.txt', '/pick-meta/robots.txt'),
+            w('/llms.txt', '/pick-meta/llms.txt'),
+            w(`/:loc(${PICK_LOCS})`, '/pick/:loc'),
+            w(`/:loc(${PICK_LOCS})/:path*`, '/pick/:loc/:path*'),
+            // everything else is a US page; assets and the internal trees stay as they are
+            w('/:path((?!pick/|pick$|pick-meta/|images/|_next/|api/|favicon|icon|apple-icon).+)', '/pick/us/:path'),
+          ]
+        }),
         // karicoach.app serves the app/kari/* tree at the root
         ...KARI_HOSTS.flatMap((host) => [
           {
