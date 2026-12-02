@@ -428,7 +428,7 @@ export function PlansIndexPage({ loc, same }: { loc: Loc; same: Same }) {
       />
       <section className="p-section pl-main">
         <div className="p-wrap">
-          <WeekTotals loc={loc} plan={week} />
+          <WeekTotals loc={loc} plan={week} ticketLabel={loc === "es" ? PLAN_ES.ticketHead : undefined} />
           <div className="pl-headrow">
             <h2 className="p-h2">{planText(loc, "week").h1}</h2>
             <Link href={url.plan(loc, planSlug(loc, "week"))} className="p-btn p-btn--ghost">
@@ -506,11 +506,11 @@ export function PlanPage({
 
       <section className="p-section pl-main">
         <div className="p-wrap">
-          <WeekTotals loc={loc} plan={plan} />
+          <WeekTotals loc={loc} plan={plan} ticketLabel={es ? PLAN_ES.ticketHead : undefined} />
           {es && plan.ticket && (
             <p className="pp-samplenote pl-ticketnote">
               <span>
-                {PLAN_ES.ticketLabel} <strong>{ed(loc).money(plan.ticket.total)}</strong>.{" "}
+                {PLAN_ES.servingsLabel} <strong>{ed(loc).money(plan.total)}</strong>.{" "}
                 {fill(PLAN_ES.ticketRest, { staples: ed(loc).money(plan.ticket.staples) })}{" "}
                 <Link href={factUrl("coste")}>{PLAN_ES.how}</Link>
               </span>

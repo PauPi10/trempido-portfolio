@@ -124,7 +124,8 @@ const nextConfig = {
             w(`/:loc(${PICK_LOCS})`, '/pick/:loc'),
             w(`/:loc(${PICK_LOCS})/:path*`, '/pick/:loc/:path*'),
             // everything else is a US page; assets and the internal trees stay as they are
-            w('/:path((?!pick/|pick$|pick-meta/|images/|_next/|api/|favicon|icon|apple-icon).+)', '/pick/us/:path'),
+            // (google*.html is the Search Console verification file in /public)
+            w('/:path((?!pick/|pick$|pick-meta/|images/|_next/|api/|favicon|icon|apple-icon|google[0-9a-f]+\\.html).+)', '/pick/us/:path'),
           ]
         }),
         // karicoach.app serves the app/kari/* tree at the root

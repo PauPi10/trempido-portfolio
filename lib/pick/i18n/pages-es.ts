@@ -50,6 +50,8 @@ export const PLAN_ES = {
   /** Meta description and lead of the main weekly menu. */
   weekLead: "Menú semanal del {range}: cinco cenas para dos personas, con el coste estimado y la lista de la compra completa.",
   ticketLabel: "Ticket estimado, con envases enteros:",
+  ticketHead: "Ticket estimado",
+  servingsLabel: "Solo lo que se come, en raciones:",
   ticketRest: "Básicos de despensa aparte ({staples}).",
   how: "Cómo lo calculamos",
   scaleTitle: "El mismo menú según cuántos seáis",

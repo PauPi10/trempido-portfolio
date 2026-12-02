@@ -95,13 +95,19 @@ export function WeekBoard({ loc, plan, eager = 0 }: { loc: Loc; plan: Plan; eage
   )
 }
 
-export function WeekTotals({ loc, plan }: { loc: Loc; plan: Plan }) {
+/**
+ * The totals band. Where the edition has the app's price table the big number
+ * is the ticket (whole packs, what you pay at the till), like in the app;
+ * elsewhere it is the cost of the servings.
+ */
+export function WeekTotals({ loc, plan, ticketLabel }: { loc: Loc; plan: Plan; ticketLabel?: string }) {
   const t = T(loc)
+  const ticket = ticketLabel && plan.ticket ? plan.ticket.total : undefined
   return (
     <ul className="pp-totals">
       <li className="pp-totals__main">
-        <span>{t.plans.total}</span>
-        <strong>{ed(loc).money(plan.total)}</strong>
+        <span>{ticket !== undefined ? ticketLabel : t.plans.total}</span>
+        <strong>{ed(loc).money(ticket ?? plan.total)}</strong>
         <em>
           {peopleLabel(loc, plan.people)}
           {plan.budget ? ` · ${fill(t.plans.budgetOf, { price: moneyShort(loc, plan.budget) })}` : ""}

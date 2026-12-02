@@ -373,7 +373,7 @@ export function HomePage({ loc, same }: { loc: Loc; same: Partial<Record<Loc, st
             </Reveal>
             <div className="h-week__total">
               <span>{t.plans.total}</span>
-              <strong>{ed(loc).money(week.total)}</strong>
+              <strong>{ed(loc).money(week.ticket?.total ?? week.total)}</strong>
               <em>{ed(loc).money(week.perServing)} {t.plans.perServing}</em>
             </div>
           </div>
