@@ -8,12 +8,14 @@ export default function PrivacidadPage() {
       <LegalHeader lang="es" crumb="Privacidad" eyebrow="Legal" title="política de privacidad" />
       <section className="p-section p-section--tight">
         <div className="p-wrap p-prose">
-          <p className="p-prose__meta">Última actualización: septiembre de 2026.</p>
+          <p className="p-prose__meta">Última actualización: diciembre de 2026.</p>
 
           <div className="p-legal-card">
-            <strong>La versión corta.</strong> Pick no tiene cuenta ni servidores propios. Tu plan de comidas,
-            tus preferencias, tu presupuesto y tus favoritos se guardan solo en tu iPhone. Recogemos analíticas
-            de uso anónimas para mejorar la app, y nunca vendemos ni cedemos tus datos personales.
+            <strong>La versión corta.</strong> Pick no tiene cuenta. Tu plan de comidas, tus preferencias, tu
+            presupuesto y tus favoritos se guardan solo en tu iPhone. Si decides escanear tu nevera, tu
+            despensa o un ticket, esa foto se envía a nuestro servidor únicamente para reconocer los
+            alimentos y proponerte recetas, y no la guardamos. Recogemos analíticas de uso anónimas para
+            mejorar la app, y nunca vendemos ni cedemos tus datos personales.
           </div>
 
           <h2>1. Quiénes somos</h2>
@@ -49,7 +51,25 @@ export default function PrivacidadPage() {
             existen), y no los usamos para publicidad ni los vendemos a nadie.
           </p>
 
-          <h2>4. Qué no recogemos</h2>
+          <h2>4. Fotos que escaneas (nevera, despensa y tickets)</h2>
+          <p>
+            Escanear es opcional y solo ocurre cuando tú haces o eliges una foto. Al hacerlo, Pick envía{" "}
+            <strong>esa foto</strong> a nuestro servidor, que la pasa a un servicio de inteligencia
+            artificial de <strong>Google Cloud</strong> (Vertex AI) para reconocer los alimentos que
+            aparecen. La lista de ingredientes resultante, junto con el idioma y el país de tu app, se usa
+            del mismo modo para redactar las recetas que te proponemos y para crear una imagen ilustrativa
+            de cada plato. Cada petición lleva un identificador aleatorio que solo sirve para evitar abusos
+            del servicio; no está asociado a tu nombre, a tu correo ni a ninguna cuenta.
+          </p>
+          <p>
+            <strong>No guardamos tus fotos en nuestros servidores</strong> ni las usamos para publicidad ni
+            para nada que no sea responder a tu petición. Google las trata por encargo nuestro, como
+            proveedor de servicios, y no las usa para entrenar sus modelos. Los ingredientes encontrados,
+            las recetas escritas para ti y sus imágenes se guardan <strong>solo en tu dispositivo</strong>.
+            Procura no fotografiar personas ni documentos; solo importa la comida.
+          </p>
+
+          <h2>5. Qué no recogemos</h2>
           <ul>
             <li>Ni cuenta, ni correo, ni contraseña.</li>
             <li>Ni ubicación precisa.</li>
@@ -57,7 +77,7 @@ export default function PrivacidadPage() {
             <li>Ni publicidad de terceros ni seguimiento entre apps.</li>
           </ul>
 
-          <h2>5. Pagos</h2>
+          <h2>6. Pagos</h2>
           <p>
             Las suscripciones y la prueba gratuita las procesa <strong>Apple</strong> a través del App Store.
             Nunca recibimos ni almacenamos tus datos de pago. Para validar las compras y gestionar el estado de
@@ -69,21 +89,21 @@ export default function PrivacidadPage() {
             resolver la solicitud.
           </p>
 
-          <h2>6. Diagnósticos</h2>
+          <h2>7. Diagnósticos</h2>
           <p>
             Si lo tienes activado en iOS, Apple puede compartir con los desarrolladores diagnósticos estándar y
             anonimizados de fallos y rendimiento. Son datos agregados que no te identifican. Puedes desactivarlo
             en Ajustes de iOS &rarr; Privacidad y seguridad &rarr; Análisis y mejoras.
           </p>
 
-          <h2>7. Esta web</h2>
+          <h2>8. Esta web</h2>
           <p>
             Esta página está alojada en Vercel y usa analítica agregada y respetuosa con la privacidad (Vercel
             Analytics), que no utiliza cookies para identificarte personalmente. Mide visitas anónimas para
             entender el tráfico.
           </p>
 
-          <h2>8. Tus derechos</h2>
+          <h2>9. Tus derechos</h2>
           <p>
             Tu plan y tus preferencias viven en tu dispositivo y se eliminan al borrar la app (o desde Ajustes
             &rarr; Borrar mis datos, dentro de la app). Las analíticas se asocian a un identificador aleatorio y
@@ -95,10 +115,10 @@ export default function PrivacidadPage() {
             Protección de Datos (AEPD).
           </p>
 
-          <h2>9. Menores</h2>
+          <h2>10. Menores</h2>
           <p>Pick no está dirigida a menores de 13 años y no recogemos sus datos conscientemente.</p>
 
-          <h2>10. Cambios</h2>
+          <h2>11. Cambios</h2>
           <p>
             Podemos actualizar esta política; la versión vigente se publica siempre aquí. Los cambios
             significativos se reflejarán en la fecha de &laquo;última actualización&raquo; de arriba.

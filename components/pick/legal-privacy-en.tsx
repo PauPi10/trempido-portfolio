@@ -8,12 +8,14 @@ export default function PrivacyPage() {
       <LegalHeader crumb="Privacy" eyebrow="Legal" title="privacy policy" />
       <section className="p-section p-section--tight">
         <div className="p-wrap p-prose">
-          <p className="p-prose__meta">Last updated: September 2026.</p>
+          <p className="p-prose__meta">Last updated: December 2026.</p>
 
           <div className="p-legal-card">
-            <strong>The short version.</strong> Pick has no account and no servers of our own. Your meal
-            plan, preferences, budget and favourites are stored only on your iPhone. We collect anonymous
-            usage analytics to improve the app, and we never sell or share your personal data.
+            <strong>The short version.</strong> Pick has no account. Your meal plan, preferences, budget and
+            favourites are stored only on your iPhone. If you choose to scan your fridge, pantry or a
+            receipt, that photo is sent to our server only to recognise the food in it and suggest recipes,
+            and we do not keep it. We collect anonymous usage analytics to improve the app, and we never
+            sell or share your personal data.
           </div>
 
           <h2>1. Who we are</h2>
@@ -47,7 +49,25 @@ export default function PrivacyPage() {
             or sell it to anyone.
           </p>
 
-          <h2>4. What we do not collect</h2>
+          <h2>4. Photos you scan (fridge, pantry and receipts)</h2>
+          <p>
+            Scanning is optional and only happens when you take or choose a photo yourself. When you do,
+            Pick sends <strong>that photo</strong> to our server, which passes it to an artificial
+            intelligence service run by <strong>Google Cloud</strong> (Vertex AI) to recognise the food in
+            it. The resulting list of ingredients, together with your app language and country, is then
+            used in the same way to write recipe suggestions and to create an illustrative picture of each
+            dish. Each request carries a random identifier used only to limit abuse of the service; it is
+            not tied to your name, email or any account.
+          </p>
+          <p>
+            <strong>We do not store your photos on our servers</strong> and we do not use them for
+            advertising or for anything other than answering your request. Google processes them on our
+            behalf as a service provider and does not use them to train its models. The ingredients found,
+            the recipes written for you and their pictures are saved <strong>only on your device</strong>.
+            Please avoid photographing people or documents; only the food matters.
+          </p>
+
+          <h2>5. What we do not collect</h2>
           <ul>
             <li>No account, email or password.</li>
             <li>No precise location.</li>
@@ -55,7 +75,7 @@ export default function PrivacyPage() {
             <li>No third-party advertising or cross-app tracking.</li>
           </ul>
 
-          <h2>5. Payments</h2>
+          <h2>6. Payments</h2>
           <p>
             Subscriptions and the free trial are processed by <strong>Apple</strong> through the App Store. We
             never receive or store your payment details. To validate purchases and manage subscription status
@@ -66,21 +86,21 @@ export default function PrivacyPage() {
             whether the purchased content was delivered) to help Apple resolve your request.
           </p>
 
-          <h2>6. Diagnostics</h2>
+          <h2>7. Diagnostics</h2>
           <p>
             If you have enabled it in iOS, Apple may share standard, anonymised crash and performance
             diagnostics with developers. This data is aggregated and does not identify you. You can turn this
             off in iOS Settings → Privacy &amp; Security → Analytics &amp; Improvements.
           </p>
 
-          <h2>7. This website</h2>
+          <h2>8. This website</h2>
           <p>
             This page is hosted on Vercel and uses privacy-friendly, aggregate analytics (Vercel Analytics)
             that do not use cookies to identify you personally. It measures anonymous page views to understand
             traffic.
           </p>
 
-          <h2>8. Your rights</h2>
+          <h2>9. Your rights</h2>
           <p>
             Your plan and preferences live on your device and are removed when you delete the app (or via
             Settings → Delete my data inside the app). Analytics data is keyed to a random identifier, not to
@@ -91,10 +111,10 @@ export default function PrivacyPage() {
             Spanish Data Protection Agency (AEPD).
           </p>
 
-          <h2>9. Children</h2>
+          <h2>10. Children</h2>
           <p>Pick is not directed at children under 13 and we do not knowingly collect their data.</p>
 
-          <h2>10. Changes</h2>
+          <h2>11. Changes</h2>
           <p>
             We may update this policy; the current version is always published here. Significant changes will
             be reflected by the &ldquo;last updated&rdquo; date above.
