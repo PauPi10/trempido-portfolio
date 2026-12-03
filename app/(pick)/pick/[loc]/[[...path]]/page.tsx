@@ -5,13 +5,13 @@ import { notFound } from "next/navigation"
 import { clock, stats } from "@/lib/pick/catalog"
 import { dict, fill } from "@/lib/pick/i18n"
 import legalMeta from "@/lib/pick/legal-meta.json"
-import { PLAN_ES, weekRangeEs } from "@/lib/pick/i18n/pages-es"
+import { pagesOf } from "@/lib/pick/i18n/pages"
 import { budgetPlanFor, planFor, storePlan, type Plan } from "@/lib/pick/plans"
 import { allPaths, alternates, budgetPlanText, pathOf, planText, resolve, storePlanText, type Page } from "@/lib/pick/route"
 import { LOCS, SITE, abs, dishImg, ed, hreflangs, isLoc, type Loc } from "@/lib/pick/site"
 import { MEALIME, MealimePage } from "@/components/pick/compare"
 import { HomePage } from "@/components/pick/home"
-import { BudgetHubPage, FactPage, budgetHubTexts, factTexts } from "@/components/pick/pages-es"
+import { BudgetHubPage, FactPage, budgetHubTexts, factTexts } from "@/components/pick/facts"
 import { HubPage, IdeasIndexPage, PlanPage, PlansIndexPage, RecipeIndexPage, RecipePage, recipeIntro } from "@/components/pick/pages"
 import PrivacyEn from "@/components/pick/legal-privacy-en"
 import PrivacyEs from "@/components/pick/legal-privacy-es"
@@ -59,8 +59,9 @@ function texts(loc: Loc, page: Page): { title: string; description: string; abso
       return { title: t.plans.indexTitle, description: fill(t.plans.indexDescription, v) }
     case "plan": {
       const x = planText(loc, page.key)
-      // Spain: the main weekly menu states its dates, the way people search for it ("menú semanal del 30 de noviembre al…").
-      const lead = loc === "es" && page.key === "week" ? fill(PLAN_ES.weekLead, { range: weekRangeEs() }) : x.lead
+      // With the edition's extra copy, the main weekly menu states its dates, the way people search for it ("menú semanal del 30 de noviembre al…").
+      const c = pagesOf(loc)
+      const lead = c && page.key === "week" ? fill(c.plan.weekLead, { range: c.format.weekRange() }) : x.lead
       return { title: x.title, description: planDescription(loc, lead, planFor(loc, page.key)) }
     }
     case "budget-plan": {
@@ -112,7 +113,7 @@ function clip(text: string, max = DESC_MAX): string {
 function planDescription(loc: Loc, lead: string, plan: Plan): string {
   const t = dict(ed(loc).lang)
   let out = lead
-  const total = `${t.plans.total}: ${ed(loc).money(plan.total)}.`
+  const total = `${t.plans.total}${ed(loc).lang === "fr" ? "\u00a0:" : ":"} ${ed(loc).money(plan.total)}.`
   if (`${out} ${total}`.length <= DESC_MAX) out = `${out} ${total}`
   const names = [...new Set(plan.meals.map((m) => m.recipe.name))]
   let list = ""

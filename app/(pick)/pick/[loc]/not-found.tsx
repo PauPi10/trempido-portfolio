@@ -6,12 +6,12 @@
 import Link from "next/link"
 import { Shell } from "@/components/pick/chrome"
 import { NotFoundSwitch } from "@/components/pick/not-found-switch"
-import { NOT_FOUND_ES } from "@/lib/pick/i18n/pages-es"
+import { pagesOf } from "@/lib/pick/i18n/pages"
 import { LOCS, langOf, url, type Lang, type Loc } from "@/lib/pick/site"
 
 const TEXT: Record<Lang, { title: string; lead?: string; home: string; plans: string; recipes: string }> = {
   en: { title: "This page doesn't exist", home: "Home", plans: "Meal plans", recipes: "Recipes" },
-  es: { ...NOT_FOUND_ES, home: "Inicio", plans: "Menús semanales", recipes: "Recetas" },
+  es: { title: "Esta página no existe", home: "Inicio", plans: "Menús semanales", recipes: "Recetas" },
   de: { title: "Diese Seite gibt es nicht", home: "Startseite", plans: "Wochenpläne", recipes: "Rezepte" },
   it: { title: "Questa pagina non esiste", home: "Home", plans: "Menu settimanali", recipes: "Ricette" },
   nl: { title: "Deze pagina bestaat niet", home: "Home", plans: "Weekmenu's", recipes: "Recepten" },
@@ -19,7 +19,8 @@ const TEXT: Record<Lang, { title: string; lead?: string; home: string; plans: st
 }
 
 function Body({ loc }: { loc: Loc }) {
-  const t = TEXT[langOf(loc)]
+  // The title and the help line come from the edition's extra copy when its language has it.
+  const t = { ...TEXT[langOf(loc)], ...pagesOf(loc)?.notFound }
   return (
     <Shell loc={loc} ct="404">
       <section className="p-section">

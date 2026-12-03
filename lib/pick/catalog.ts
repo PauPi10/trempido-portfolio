@@ -140,6 +140,17 @@ function cleanFigure(n: number) {
 // ── quantities ──────────────────────────────────────────────────────────────
 
 /** Ingredient quantity as the app shows it: 0.75 cup → "¾ cup", 140 g → "140 g". */
+/** Units that take a plural, by the exact word each recipe book uses. Abbreviations (g, ml, tbsp, EL, cda…) never change. */
+const UNIT_PLURAL: Record<string, string> = {
+  piece: "pieces", clove: "cloves", cup: "cups",
+  diente: "dientes",
+  Zehe: "Zehen",
+  cucchiaio: "cucchiai", cucchiaino: "cucchiaini", spicchio: "spicchi",
+  stuk: "stuks", teen: "tenen",
+  "pièce": "pièces", gousse: "gousses",
+}
+
+/** Ingredient quantity as the app shows it: 0.75 cup → "¾ cup", 140 g → "140 g", 3 clove → "3 cloves". */
 export function qtyLabel(qty: number, unit: string): string {
   const fractions: Record<string, string> = { "0.25": "¼", "0.33": "⅓", "0.5": "½", "0.66": "⅔", "0.67": "⅔", "0.75": "¾" }
   const rounded = Math.round(qty * 100) / 100
@@ -149,7 +160,9 @@ export function qtyLabel(qty: number, unit: string): string {
   let n: string
   if (frac) n = whole > 0 ? `${whole}${frac}` : frac
   else n = String(rounded % 1 === 0 ? rounded : rounded.toFixed(2).replace(/0$/, ""))
-  return `${n} ${unit}`
+  // Plural from two up (French and the rest agree there); the number and its unit stay on one line.
+  const word = rounded >= 2 ? UNIT_PLURAL[unit] ?? unit : unit
+  return `${n}\u00a0${word}`
 }
 
 export const AISLE_ORDER = ["Produce", "Meat & Seafood", "Dairy & Eggs", "Bakery", "Frozen", "Pantry"]

@@ -41,10 +41,10 @@ export const nl: Dict = {
 
   home: {
     title: "Pick: weekmenu maken met boodschappenlijst en budget",
-    description: "Pick plant je lunch en avondeten voor de hele week rond je budget en je dieet, en maakt daarna de boodschappenlijst met een geschatte prijs. {n} recepten voor {country}. iPhone-app, 3 dagen gratis proefperiode, geen account nodig.",
+    description: "Pick plant je lunch en avondeten voor de week rond je budget en maakt je boodschappenlijst met geschatte kosten. iPhone-app, 3 dagen gratis proefperiode.",
     eyebrow: "Maaltijdplanner voor iPhone",
     h1a: "wat eten we vandaag?",
-    h1b: "de hele week geregeld",
+    h1b: "week geregeld",
     lead: "Vertel Pick je budget, je dieet en voor hoeveel mensen je kookt. De app plant je lunch en avondeten voor de week en maakt één boodschappenlijst, met een geschatte prijs bij elk product.",
     trust1: "Geen account, geen registratie",
     trust2: "{n} recepten gemaakt voor {country}",
@@ -171,14 +171,14 @@ export const nl: Dict = {
   ],
 
   recipe: {
-    indexTitle: "Recepten met prijs en voedingswaarden: voorproefje van {n}",
-    indexDescription: "Een voorproefje van het receptenboek van Pick voor {country}: lunches en avondmaaltijden met bereidingstijd, geschatte prijs per portie, calorieën en voedingswaarden. Alle {n} recepten, met elke stap, staan in de iPhone-app.",
+    indexTitle: "Recepten met prijs en voedingswaarden: een greep uit de {n}",
+    indexDescription: "Een voorproefje van de {n} recepten van Pick: lunch en avondeten met bereidingstijd, geschatte prijs per portie en voedingswaarden. De rest staat in de app.",
     indexH1: "een voorproefje van de {n} recepten",
     indexLead: "Lunches en avondmaaltijden uit het receptenboek voor {country}, elk met bereidingstijd, geschatte prijs per portie en voedingswaarden. Open er een en bekijk de ingrediënten en de eerste stap.",
     browse: "Zoek op",
     az: "Recepten om te proeven, van A tot Z",
-    title: "{name}: recept, prijs en voedingswaarden",
-    description: "{name}: {minutes} minuten, ongeveer {price} per portie, {kcal} kcal en {protein} g eiwit. Hier vind je de ingrediënten, de geschatte prijs en de voedingswaarden; de volledige bereiding staat in de Pick-app.",
+    title: "{name}: recept en prijs",
+    description: "{name}: {minutes} min, ca. {price} per portie, {kcal} kcal en {protein} g eiwit. Ingrediënten en voedingswaarden; de bereiding staat in de app.",
     intro: "{name} staat in {minutes} minuten op tafel en kost ongeveer {price} per portie ({compare} het gemiddelde van {avg} in dit receptenboek). Eén portie bevat {kcal} kcal en {protein} g eiwit.",
     cheaper: "onder",
     dearer: "boven",
@@ -209,8 +209,8 @@ export const nl: Dict = {
   },
 
   ideas: {
-    indexTitle: "Wat eten we vandaag? Recepten op dieet, tijd, budget en ingrediënt",
-    indexDescription: "Vind wat je gaat koken: de {n} recepten uit het receptenboek voor {country}, ingedeeld in snel, goedkoop, vegetarisch, eiwitrijk en meer. Hier zie je van elke groep een voorproefje met geschatte prijs; het hele receptenboek zit in de Pick-app.",
+    indexTitle: "Wat eten we vandaag? Ideeën op tijd, budget en dieet",
+    indexDescription: "Wat eten we vandaag? Snelle, goedkope, vegetarische en eiwitrijke recepten met geschatte prijs. Een voorproefje van de {n} recepten uit de Pick-app.",
     indexH1: "wat eten we vandaag?",
     indexLead: "Alle manieren om sneller te kiezen wat je deze week kookt.",
     count: "recepten",
@@ -229,13 +229,13 @@ export const nl: Dict = {
       cuisine: "Op keuken",
       star: "Op hoofdingrediënt",
     },
-    hubDescription: "{title}: {n} recepten in het receptenboek van Pick voor {country}, gemiddeld {price} per portie. Hier zie je een voorproefje met bereidingstijd, voedingswaarden en geschatte prijs; de rest staat in de app.",
+    hubDescription: "{title}: {n} recepten, gemiddeld {price} per portie. Een voorproefje met tijd, voedingswaarden en prijs; de rest staat in de Pick-app.",
     freeFromNote: "Op basis van de ingrediënten in elk recept. Controleer altijd het etiket van wat je koopt.",
   },
 
   plans: {
     indexTitle: "Weekmenu's met boodschappenlijst en prijs",
-    indexDescription: "Kant-en-klare weekmenu's voor {country}: goedkoop, vegetarisch, eiwitrijk, voor 1 persoon, voor een gezin en per supermarkt. Elk met boodschappenlijst en een geschat totaal. Elke week nieuw.",
+    indexDescription: "Kant-en-klare weekmenu's: goedkoop, vegetarisch, voor het gezin en per supermarkt, met boodschappenlijst en geschat totaal. Elke week nieuw.",
     indexH1: "weekmenu's",
     indexLead: "Kant-en-klare weekmenu's: de gerechten, de geschatte prijs en de boodschappenlijst. Elke maandag nieuwe. Liever een weekmenu op jouw budget en dieet? Daarvoor is de app.",
     byGoal: "Op budget en huishouden",
@@ -293,7 +293,7 @@ export const nl: Dict = {
       slug: "goedkoop-{b}-euro",
       title: "Goedkoop weekmenu: 5 avondmaaltijden voor 2 onder {price}",
       h1: "goedkoop weekmenu onder {price}",
-      lead: "Vijf avondmaaltijden voor twee die samen onder {price} blijven, samengesteld uit de goedkoopste gerechten van het receptenboek zonder een hoofdingrediënt te herhalen.",
+      lead: "Vijf avondmaaltijden voor twee die samen onder {price} blijven: de goedkoopste gerechten uit het receptenboek, zonder een hoofdingrediënt te herhalen.",
     },
     "budget-mid": {
       slug: "goedkoop-{b}-euro",
@@ -339,7 +339,7 @@ export const nl: Dict = {
     },
     "high-protein": {
       slug: "eiwitrijk",
-      title: "Eiwitrijk weekmenu: 5 avondmaaltijden met minstens 30 g eiwit",
+      title: "Eiwitrijk weekmenu: minstens 30 g eiwit per portie",
       h1: "eiwitrijk weekmenu",
       lead: "Vijf avondmaaltijden voor twee met minstens 30 g eiwit per portie.",
     },
@@ -357,9 +357,9 @@ export const nl: Dict = {
     },
     store: {
       slug: "{store}",
-      title: "Weekmenu {store}: 5 avondmaaltijden met boodschappenlijst",
+      title: "Weekmenu {store}: 5 keer avondeten met boodschappenlijst",
       h1: "weekmenu {store}",
-      lead: "Een week met vijf avondmaaltijden voor twee, voor wie boodschappen doet bij {store}, met een geschatte prijs en een boodschappenlijst gesorteerd per afdeling.",
+      lead: "Vijf avondmaaltijden voor twee, voor wie boodschappen doet bij {store}, met een geschatte prijs en de boodschappenlijst per afdeling.",
     },
   },
 
@@ -386,7 +386,7 @@ export const nl: Dict = {
     "gluten-free": { slug: "glutenvrije-recepten", title: "Glutenvrije recepten", lead: "{n} gerechten zonder ingrediënten met gluten in het recept." },
     "dairy-free": { slug: "zuivelvrije-recepten", title: "Zuivelvrije recepten", lead: "{n} gerechten zonder zuivel in het recept." },
     oven: { slug: "ovengerechten", title: "Ovengerechten", lead: "{n} gerechten waarvoor je alleen de oven nodig hebt." },
-    "air-fryer": { slug: "airfryer-recepten", title: "Airfryer recepten", lead: "{n} gerechten uit de airfryer." },
+    "air-fryer": { slug: "airfryer-recepten", title: "Airfryerrecepten", lead: "{n} gerechten uit de airfryer." },
   },
 
   labels: {
@@ -396,7 +396,7 @@ export const nl: Dict = {
       "Healthy Comfort": "Gezond en vullend",
       "Family Favs": "Gezinsfavoriet",
       "Low Calorie": "Caloriearm",
-      "Fast Food": "Fastfood van thuis",
+      "Fast Food": "Zelfgemaakte fastfood",
     },
     diets: { vegetarian: "Vegetarisch", vegan: "Vegan", pescatarian: "Pescotarisch" },
     allergens: {
@@ -419,13 +419,13 @@ export const nl: Dict = {
   },
 
   footer: {
-    tagline: "De weekplanner voor je maaltijden die je budget kent.",
+    tagline: "De maaltijdplanner die je budget kent.",
     product: "Product",
     explore: "Ontdek",
     legal: "Juridisch",
     privacy: "Privacy",
     terms: "Gebruiksvoorwaarden",
-    legalNotice: "Juridische kennisgeving",
+    legalNotice: "Juridische informatie",
     support: "Hulp",
     rights: "Pick is gemaakt door TREMPIDO SL, Barcelona.",
     disclaimer: "Prijzen zijn schattingen. De foto's van de gerechten zijn met AI gemaakt. Recepten zijn algemene informatie, geen medisch advies of voedingsadvies.",

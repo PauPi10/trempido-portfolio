@@ -1,15 +1,15 @@
 // llms.txt: the facts an AI assistant needs to describe Pick correctly,
 // generated from the same data the pages use so it cannot drift. Written as
 // plain statements and question/answer pairs: that is what gets quoted.
-import { SAMPLE_SIZE, TOTAL_RECIPES, stats, stores } from "@/lib/pick/catalog"
+import { SAMPLE_SIZE, TOTAL_RECIPES, recipes, stats, stores } from "@/lib/pick/catalog"
 import { priceTableFacts } from "@/lib/pick/basket"
 import { hubs } from "@/lib/pick/hubs"
-import { BUDGET_HUB_ES, BUDGET_HUB_SLUG, FACT_SLUGS } from "@/lib/pick/i18n/pages-es"
+import { budgetHubUrl, factUrl, pagesOf } from "@/lib/pick/i18n/pages"
 import { BUDGETS } from "@/lib/pick/plans"
 import { COMPARE_LOCS, budgetPlanText, budgetPlans, hasBudgetHub, planKeys, planSlug, planText, storePlanText } from "@/lib/pick/route"
 import { EDITIONS, LOCS, SITE, abs, moneyShort, url, type Loc } from "@/lib/pick/site"
 
-// The Spanish budget menus are only listed in the weeks they fit their cap, so the file follows the weekly rotation.
+// The budget menus of the ladders are only listed in the weeks they fit their cap, so the file follows the weekly rotation.
 export const revalidate = 43200
 
 const NAME: Record<Loc, string> = {
@@ -46,7 +46,7 @@ export function GET() {
   const plans = LOCS.map((l) => {
     const fixed = planKeys(l).map((k) => `- [${planText(l, k).title}](${abs(url.plan(l, planSlug(l, k)))})`)
     const ladder = [
-      ...(hasBudgetHub(l) ? [`- [${BUDGET_HUB_ES.h1}: every budget menu with this week's figures](${abs(url.plan(l, BUDGET_HUB_SLUG))})`] : []),
+      ...(hasBudgetHub(l) ? [`- [${pagesOf(l)!.budget.hub.h1}: every budget menu with this week's figures](${abs(budgetHubUrl(l))})`] : []),
       ...budgetPlans(l).map((b) => `- [${budgetPlanText(l, b).title}](${abs(url.plan(l, b.slug))})`),
     ]
     const byStore = stores(l).map((x) => `- [${storePlanText(l, x).title}](${abs(url.plan(l, x.slug))})`)
@@ -55,8 +55,22 @@ export function GET() {
 
   const ideas = hubs("us").slice(0, 30).map((h) => `- [${h.title}](${abs(url.idea("us", h.slug))}): ${h.list.length} recipes in the US book`).join("\n")
   const us = EDITIONS.us
-  const tableEs = priceTableFacts("es")!
-  const fact = (slug: string) => abs(`/es/${slug}`)
+  // Editions whose language has the extra copy: they show the ticket and have the three reference pages.
+  const withFacts = LOCS.filter((l) => pagesOf(l))
+  const tables = withFacts.map((l) => {
+    const t = priceTableFacts(l, recipes(l))!
+    return `- ${NAME[l]}: the price table has ${t.products} products (${t.staples} of them marked as pantry basics) and was last revised in ${t.revised}. Full method, in ${LANGUAGE[EDITIONS[l].lang]}, with a worked example from the current week: ${abs(factUrl(l, "cost"))}`
+  }).join("\n")
+  const reference = withFacts.map((l) => {
+    const e = EDITIONS[l]
+    const f = pagesOf(l)!.facts
+    return [
+      `### ${NAME[l]} (in ${LANGUAGE[e.lang]})`,
+      `- [${f.nav.about}](${abs(factUrl(l, "about"))}): fact sheet. What the app does, what it does not do, and what is on the website versus in the app.`,
+      `- [${f.nav.pricing}](${abs(factUrl(l, "pricing"))}): what Pick costs in ${NAME[l].replace(/ \(.*/, "").replace(/^(United|Netherlands)/, "the $1")} (${e.yearly} a year with a 3-day free trial for new subscribers, or ${e.weekly} a week without a trial), how the trial and cancelling work, what is not included.`,
+      `- [${f.nav.cost}](${abs(factUrl(l, "cost"))}): how the cost estimates are made and what they are not.`,
+    ].join("\n")
+  }).join("\n\n")
 
   const body = `# Pick: weekly meal planner for iPhone
 
@@ -105,13 +119,11 @@ Pick is available in 8 countries: United States, United Kingdom, Australia, Spai
 - A weekly total adds up the estimated cost per serving of each dish, multiplied by the number of people.
 - The shopping list gives a second figure, the ticket: quantities are added up across the week, converted to the unit each product is sold in, rounded up to whole packs and priced per pack. Pantry basics (oil, salt, spices) are listed but left out of the ticket total.
 - The two figures differ. For one person the ticket is usually well above the cost by the serving, because most of each pack is left over.
-- Spain: the price table has ${tableEs.products} products (${tableEs.staples} of them marked as pantry basics) and was last revised in ${tableEs.revised}. The weekly menus of the Spanish edition show both figures, and a menu with a budget is only published in the weeks when both are under its cap.
-- Full method, in Spanish, with a worked example from the current week: ${fact(FACT_SLUGS.coste)}
+- The weekly menus of the editions listed here show both figures, and a menu with a budget is only published in the weeks when both are under its cap.
+${tables}
 
-## Reference pages (Spain, in Spanish)
-- [Qué es Pick](${fact(FACT_SLUGS["que-es"])}): fact sheet. What the app does, what it does not do, and what is on the website versus in the app.
-- [Precios](${fact(FACT_SLUGS.precios)}): what Pick costs in Spain (${EDITIONS.es.yearly} a year with a 3-day free trial for new subscribers, or ${EDITIONS.es.weekly} a week without a trial), how the trial and cancelling work, what is not included.
-- [Cómo calculamos el coste](${fact(FACT_SLUGS.coste)}): how the cost estimates are made and what they are not.
+## Reference pages
+${reference}
 
 ## What is on this website and what is only in the app
 - The website shows ready-made weekly meal plans with their dishes, an estimated total and a full shopping list. They change every Monday.
@@ -145,7 +157,7 @@ A: Partly. Mealime closed on 21 October 2026. Pick also builds a weekly plan and
 ${editions}
 
 ## Ready-made weekly meal plans
-Each plan page lists the dishes of the current week, an estimated total and the shopping list. Budget plans are for two people and five dinners (US: ${moneyShort("us", BUDGETS.us.low)} and ${moneyShort("us", BUDGETS.us.mid)} a week). Supermarket pages are sample weeks for people who shop at that chain, not that chain's prices.
+Each plan page lists the dishes of the current week, an estimated total and the shopping list. The two standard budget plans are for two people and five dinners (${LOCS.includes("us") ? "US" : NAME[LOCS[0]]}: ${moneyShort(LOCS.includes("us") ? "us" : LOCS[0], BUDGETS[LOCS.includes("us") ? "us" : LOCS[0]].low)} and ${moneyShort(LOCS.includes("us") ? "us" : LOCS[0], BUDGETS[LOCS.includes("us") ? "us" : LOCS[0]].mid)} a week); some editions add more budgets for one person, for four, for seven days or for lunch and dinner. Supermarket pages are sample weeks for people who shop at that chain, not that chain's prices.
 
 ${plans}
 

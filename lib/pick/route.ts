@@ -5,8 +5,8 @@
 import { isPublic, publicRecipes, recipe, stats, store, stores, type Recipe, type Store } from "./catalog"
 import { hubByKey, hubBySlug, hubs, type Hub } from "./hubs"
 import { dict, fill } from "./i18n"
-import { BUDGET_ES, BUDGET_HUB_SLUG, FACT_DOCS, FACT_SLUGS, factUrl, type FactDoc } from "./i18n/pages-es"
-import { BUDGETS, PLAN_DEFS, budgetLadder, budgetPlanFor, fitsBudget, planAvailable, type BudgetPlan, type PlanKey } from "./plans"
+import { FACT_DOCS, budgetHubUrl, factUrl, pagesOf, type BudgetText, type BudgetVars, type FactDoc } from "./i18n/pages"
+import { BUDGETS, PLAN_DEFS, budgetLadder, budgetPlanFor, fitsBudget, planAvailable, type BudgetPlan, type LadderRow, type PlanKey } from "./plans"
 import { LOCS, ed, isPublished, langOf, moneyShort, seg, twinsOf, url, type Loc } from "./site"
 
 export type LegalDoc = "privacy" | "terms" | "legal" | "support"
@@ -24,11 +24,11 @@ export type Page =
   | { type: "plans" }
   | { type: "plan"; key: PlanKey; slug: string }
   | { type: "store-plan"; store: Store; slug: string }
-  /** Spain only: a weekly menu of the budget ladder (amount × household × meals). */
+  /** Editions with a content module: a weekly menu of the budget ladder (amount × household × meals). */
   | { type: "budget-plan"; plan: BudgetPlan; slug: string }
-  /** Spain only: the page that lists every budget menu with this week's figures. */
+  /** Editions with a content module: the page that lists every budget menu with this week's figures. */
   | { type: "budget-hub" }
-  /** Spain only: prices, how costs are estimated, what Pick is. */
+  /** Editions with a content module: pricing, how costs are estimated, what Pick is. */
   | { type: "fact"; doc: FactDoc }
   | { type: "compare"; page: ComparePage }
   | { type: "legal"; doc: LegalDoc }
@@ -64,20 +64,37 @@ export function storePlanText(loc: Loc, s: Store) {
   return { title: fill(t.title, vars), h1: fill(t.h1, vars), lead: fill(t.lead, vars) }
 }
 
-// ── Spain only, for now: budget ladder and fact pages ───────────────────────
+// ── budget ladder and fact pages ────────────────────────────────────────────
+// Both need the copy of the edition's language (lib/pick/i18n/pages). An
+// edition without it has none of these pages: every function here answers
+// "nothing" and the rest of the site carries on.
+
+function budgetVars(loc: Loc, b: LadderRow): BudgetVars {
+  const dishes = b.nights * (b.both ? 2 : 1)
+  const servings = dishes * b.people
+  return { amount: moneyShort(loc, b.budget), dishes, servings, perServing: moneyShort(loc, Math.round((b.budget / servings) * 100) / 100) }
+}
+
+/** The ladder rows of an edition that have a text in its language, with their slug. Not yet checked against this week. */
+function ladderPages(loc: Loc): BudgetPlan[] {
+  const c = pagesOf(loc)
+  if (!c) return []
+  return budgetLadder(loc).filter((b) => c.budget.text(b, budgetVars(loc, b))).map((b) => ({ ...b, slug: c.budget.slug(b) }))
+}
 
 /** Budget menus that land under their cap this week (a menu that does not fit is not published). */
 export function budgetPlans(loc: Loc): BudgetPlan[] {
-  return budgetLadder(loc).filter((b) => BUDGET_ES[b.slug] && fitsBudget(budgetPlanFor(loc, b)))
+  return ladderPages(loc).filter((b) => fitsBudget(budgetPlanFor(loc, b)))
 }
 
-export function budgetPlanText(loc: Loc, b: BudgetPlan) {
-  const t = BUDGET_ES[b.slug]
-  return { title: t.title, h1: t.h1, lead: t.lead }
+export function budgetPlanText(loc: Loc, b: LadderRow): BudgetText {
+  return pagesOf(loc)!.budget.text(b, budgetVars(loc, b))!
 }
 
-export const hasBudgetHub = (loc: Loc) => budgetLadder(loc).length > 0
-export const factDocs = (loc: Loc): readonly FactDoc[] => (loc === "es" ? FACT_DOCS : [])
+export const hasBudgetHub = (loc: Loc) => ladderPages(loc).length > 0
+export const budgetHubSlug = (loc: Loc) => pagesOf(loc)?.budget.hubSlug
+export const factDocs = (loc: Loc): readonly FactDoc[] => (pagesOf(loc) ? FACT_DOCS : [])
+export const factSlug = (loc: Loc, doc: FactDoc) => pagesOf(loc)!.facts.slugs[doc]
 
 // ── resolve ─────────────────────────────────────────────────────────────────
 
@@ -106,7 +123,7 @@ export function resolve(loc: Loc, path: string[]): Page | null {
     if (!b) return { type: "plans" }
     const key = planKeys(loc).find((k) => planSlug(loc, k) === b)
     if (key) return { type: "plan", key, slug: b }
-    if (b === BUDGET_HUB_SLUG && hasBudgetHub(loc)) return { type: "budget-hub" }
+    if (hasBudgetHub(loc) && b === budgetHubSlug(loc)) return { type: "budget-hub" }
     const ladder = budgetPlans(loc).find((x) => x.slug === b)
     if (ladder) return { type: "budget-plan", plan: ladder, slug: b }
     const s = store(loc, b)
@@ -118,7 +135,7 @@ export function resolve(loc: Loc, path: string[]): Page | null {
   if (!b) {
     const doc = LEGAL_SLUGS[loc]?.[a]
     if (doc) return { type: "legal", doc }
-    const fact = factDocs(loc).find((d) => FACT_SLUGS[d] === a)
+    const fact = factDocs(loc).find((d) => factSlug(loc, d) === a)
     if (fact) return { type: "fact", doc: fact }
   }
   return null
@@ -132,9 +149,9 @@ export function allPaths(loc: Loc): string[][] {
   for (const r of publicRecipes(loc)) out.push([R, r.id])
   for (const h of hubs(loc)) out.push([I, h.slug])
   for (const k of planKeys(loc)) out.push([P, planSlug(loc, k)])
-  if (hasBudgetHub(loc)) out.push([P, BUDGET_HUB_SLUG])
+  if (hasBudgetHub(loc)) out.push([P, budgetHubSlug(loc)!])
   for (const b of budgetPlans(loc)) out.push([P, b.slug])
-  for (const d of factDocs(loc)) out.push([FACT_SLUGS[d]])
+  for (const d of factDocs(loc)) out.push([factSlug(loc, d)])
   for (const s of stores(loc)) out.push([P, s.slug])
   if (COMPARE_LOCS.includes(loc)) for (const c of COMPARE_PAGES) out.push([seg(loc, "compare"), c])
   for (const slug of Object.keys(LEGAL_SLUGS[loc] ?? {})) out.push([slug])
@@ -176,10 +193,19 @@ export function alternates(loc: Loc, page: Page): Partial<Record<Loc, string>> {
       // A chain's page is about one country's shoppers: the Aldi of the UK is not the Aldi of Spain.
       for (const l of LOCS) if (ed(l).market === ed(loc).market && store(l, page.store.slug)) out[l] = url.plan(l, page.store.slug)
       break
-    // One country for now: no other edition has these pages, so they have no alternates.
-    case "budget-plan": out[loc] = url.plan(loc, page.slug); break
-    case "budget-hub": out[loc] = url.plan(loc, BUDGET_HUB_SLUG); break
-    case "fact": out[loc] = factUrl(page.doc); break
+    case "budget-plan": {
+      // The same kind of week (household, days, meals) in another edition is the same page there,
+      // with that country's amount. Ladders hold one amount per kind of week, so the match is unique.
+      const p = page.plan
+      each((l) => {
+        if (l === loc) return url.plan(loc, page.slug)
+        const twin = budgetPlans(l).find((x) => x.people === p.people && x.nights === p.nights && x.both === p.both)
+        return twin ? url.plan(l, twin.slug) : undefined
+      })
+      break
+    }
+    case "budget-hub": each((l) => (hasBudgetHub(l) ? budgetHubUrl(l) : undefined)); break
+    case "fact": each((l) => (factDocs(l).includes(page.doc) ? factUrl(l, page.doc) : undefined)); break
     case "compare": for (const l of COMPARE_LOCS) out[l] = url.compare(l, page.page); break
     case "legal":
       if (page.doc === "support") out.us = "/support"

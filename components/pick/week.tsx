@@ -110,7 +110,10 @@ export function WeekTotals({ loc, plan, ticketLabel }: { loc: Loc; plan: Plan; t
         <strong>{ed(loc).money(ticket ?? plan.total)}</strong>
         <em>
           {peopleLabel(loc, plan.people)}
-          {plan.budget ? ` · ${fill(t.plans.budgetOf, { price: moneyShort(loc, plan.budget) })}` : ""}
+          {/* The budget is only quoted when this week really lands under it. */}
+          {plan.budget && (ticket ?? plan.total) <= plan.budget && plan.total <= plan.budget
+            ? ` · ${fill(t.plans.budgetOf, { price: moneyShort(loc, plan.budget) })}`
+            : ""}
         </em>
       </li>
       <li><strong>{ed(loc).money(plan.perServing)}</strong><span>{t.plans.perServing}</span></li>

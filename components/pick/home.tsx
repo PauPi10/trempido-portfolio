@@ -5,6 +5,7 @@ import Link from "next/link"
 import { TOTAL_RECIPES, recipe, recipes, stats, stores } from "@/lib/pick/catalog"
 import { hubs } from "@/lib/pick/hubs"
 import { fill } from "@/lib/pick/i18n"
+import { pagesOf } from "@/lib/pick/i18n/pages"
 import { BUDGETS, buildPlan, planFor, type Plan } from "@/lib/pick/plans"
 import { planSlug } from "@/lib/pick/route"
 import { SITE, abs, appStore, dishImg, ed, url, type Loc } from "@/lib/pick/site"
@@ -31,10 +32,51 @@ const amount = (s: string) => Number(s.replace(/[^0-9.,]/g, "").replace(",", "."
  * fall back to a generated week.
  */
 const HERO: Partial<Record<Loc, { week: string[]; plates: string[]; takeaway: string }>> = {
+  us: {
+    week: ["cobb-salad", "spaghetti-and-meatballs", "ground-beef-tacos", "baked-mac-and-cheese", "bbq-chicken-thighs"],
+    plates: ["fish-tacos", "baked-lemon-salmon", "buffalo-wings"],
+    takeaway: "classic-cheeseburger",
+  },
+  uk: {
+    week: ["fish-and-chips", "sausage-and-mash-with-onion-gravy", "chicken-tikka-masala-rice", "jacket-potato-with-beans-and-cheese", "spaghetti-bolognese"],
+    plates: ["roast-beef-and-yorkshire-puddings", "steak-pie", "peri-peri-chicken-traybake"],
+    takeaway: "slow-cooker-doner-kebab",
+  },
+  // Same book as the US: the dishes an Australian table knows best.
+  au: {
+    week: ["shrimp-skewers", "chicken-parmesan", "spaghetti-with-meat-sauce", "fish-and-chips", "shepherds-pie"],
+    plates: ["simple-roast-chicken", "salmon-salad", "steak-salad"],
+    takeaway: "pepperoni-pizza",
+  },
   es: {
     week: ["poke-de-salmon", "pizza-margarita", "panzanella", "huevos-rotos-con-patatas", "tortilla-de-patatas"],
     plates: ["paella-valenciana", "ensalada-cesar-con-pollo", "tacos-de-pollo"],
     takeaway: "hamburguesa-casera",
+  },
+  de: {
+    week: ["doener-teller-mit-haehnchen-reis-und-salat", "flammkuchen-elsaesser-art", "kaesespaetzle", "schnitzel-wiener-art-mit-pommes", "kuerbissuppe-mit-kokosmilch-und-ingwer"],
+    plates: ["obazda-mit-brezeln-und-radieschen", "spaghetti-bolognese", "bratkartoffeln-mit-spiegelei"],
+    takeaway: "pizza-salami",
+  },
+  it: {
+    week: ["caprese-con-pane", "spaghetti-alla-carbonara", "parmigiana-di-melanzane", "trofie-al-pesto-con-patate-e-fagiolini", "pollo-al-forno-con-patate"],
+    plates: ["pizza-crudo-e-rucola", "spaghetti-alle-vongole", "lasagne-alla-bolognese"],
+    takeaway: "hamburger-con-cheddar-e-bacon",
+  },
+  "be-fr": {
+    week: ["mosselen-met-friet", "pizza-margherita", "witloof-met-hesp-en-kaassaus", "spaghetti-bolognaise", "salade-met-warme-geitenkaas-honing-en-spekjes"],
+    plates: ["stoverij-met-frietjes", "vol-au-vent", "pokebowl-met-zalm"],
+    takeaway: "frituurburger-met-friet",
+  },
+  nl: {
+    week: ["pokebowl-met-zalm", "stamppot-boerenkool-met-rookworst", "nasi-goreng", "pannenkoeken-met-spek-en-stroop", "hachee-met-rode-kool-en-gekookte-aardappelen"],
+    plates: ["kipsate-met-pindasaus-rijst-en-atjar", "uitsmijter-met-rosbief-en-kaas", "zalm-uit-de-oven-met-broccoli-en-krieltjes"],
+    takeaway: "kapsalon",
+  },
+  be: {
+    week: ["mosselen-met-friet", "witloof-met-hesp-en-kaassaus", "balletjes-in-tomatensaus-met-puree", "vol-au-vent", "stoemp-met-wortelen-en-braadworst"],
+    plates: ["stoverij-met-frietjes", "tomaat-garnaal-met-sla-en-brood", "gentse-waterzooi-met-kip"],
+    takeaway: "frituurburger-met-friet",
   },
 }
 
@@ -372,8 +414,8 @@ export function HomePage({ loc, same }: { loc: Loc; same: Partial<Record<Loc, st
               <p className="h-lead">{t.home.weekLead}</p>
             </Reveal>
             <div className="h-week__total">
-              <span>{t.plans.total}</span>
-              <strong>{ed(loc).money(week.ticket?.total ?? week.total)}</strong>
+              <span>{pagesOf(loc) && week.ticket ? pagesOf(loc)!.plan.ticketHead : t.plans.total}</span>
+              <strong>{ed(loc).money((pagesOf(loc) ? week.ticket?.total : undefined) ?? week.total)}</strong>
               <em>{ed(loc).money(week.perServing)} {t.plans.perServing}</em>
             </div>
           </div>

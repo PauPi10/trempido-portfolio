@@ -6,7 +6,7 @@ import { clock, isPublic, type Recipe } from "@/lib/pick/catalog"
 import { EXTRA } from "@/lib/pick/i18n/extra"
 import type { Hub } from "@/lib/pick/hubs"
 import { dict, fill, type Dict } from "@/lib/pick/i18n"
-import { FACT_NAV_ES, factUrl } from "@/lib/pick/i18n/pages-es"
+import { factUrl, pagesOf } from "@/lib/pick/i18n/pages"
 import { EDITIONS, LOCS, SITE, appStore, dishImg, ed, langOf, storeLogo, url, type Loc } from "@/lib/pick/site"
 import { IconApple, IconArrow, IconClock, IconLock, IconTag } from "./icons"
 import { breadcrumbLd, JsonLd } from "./jsonld"
@@ -150,6 +150,7 @@ export function PickNav({ loc, same, ct = "nav" }: { loc: Loc; same?: Partial<Re
 export function PickFooter({ loc, hubs = [] }: { loc: Loc; hubs?: Hub[] }) {
   const t = T(loc)
   const home = url.home(loc)
+  const facts = pagesOf(loc)?.facts
   return (
     <footer className="p-footer">
       <div className="p-wrap">
@@ -166,12 +167,12 @@ export function PickFooter({ loc, hubs = [] }: { loc: Loc; hubs?: Hub[] }) {
             <p className="p-footer__h">{t.footer.product}</p>
             <ul>
               <li><Link href={`${home}#how`}>{t.nav.how}</Link></li>
-              {/* Spain has a page for the prices and two more fact pages; the other editions link to the home section. */}
-              {loc === "es" ? (
+              {/* Editions with fact pages link to them; the others link to the pricing section of the home. */}
+              {facts ? (
                 <>
-                  <li><Link href={factUrl("que-es")}>{FACT_NAV_ES["que-es"]}</Link></li>
-                  <li><Link href={factUrl("precios")}>{FACT_NAV_ES.precios}</Link></li>
-                  <li><Link href={factUrl("coste")}>{FACT_NAV_ES.coste}</Link></li>
+                  <li><Link href={factUrl(loc, "about")}>{facts.nav.about}</Link></li>
+                  <li><Link href={factUrl(loc, "pricing")}>{facts.nav.pricing}</Link></li>
+                  <li><Link href={factUrl(loc, "cost")}>{facts.nav.cost}</Link></li>
                 </>
               ) : (
                 <li><Link href={`${home}#pricing`}>{t.nav.pricing}</Link></li>

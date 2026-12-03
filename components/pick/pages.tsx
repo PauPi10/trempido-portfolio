@@ -6,7 +6,7 @@ import { clock, isPublic, publicRecipes, qtyLabel, recipes, related, stats, stor
 import { EXTRA } from "@/lib/pick/i18n/extra"
 import { hubs, hubsOf, type Hub } from "@/lib/pick/hubs"
 import { fill } from "@/lib/pick/i18n"
-import { BUDGET_ES, BUDGET_HUB_ES, BUDGET_HUB_SLUG, FACT_DOCS, FACT_NAV_ES, PLAN_ES, factUrl } from "@/lib/pick/i18n/pages-es"
+import { FACT_DOCS, budgetHubUrl, factUrl, pagesOf } from "@/lib/pick/i18n/pages"
 import { budgetPlanFor, buildPlan, isoWeek, planFor, storePlan, type BudgetPlan, type Plan, type PlanKey } from "@/lib/pick/plans"
 import { budgetPlans, budgetPlanText, hasBudgetHub, planKeys, planSlug, planText, storePlanText } from "@/lib/pick/route"
 import { SITE, abs, dishImg, ed, moneyShort, url, type Loc } from "@/lib/pick/site"
@@ -14,7 +14,7 @@ import { AppCallout, CtaBanner, CtaBlock, HeadPhotos, HubGroups, HubLinks, MoreI
 import { IconArrow, IconCheck, IconLock } from "./icons"
 import { faqLd, itemListLd, JsonLd } from "./jsonld"
 import { PlanStage, Ticket } from "./device"
-import { planEs } from "./plan-es"
+import { planExtra } from "./plan-extra"
 import { ShoppingList, WeekBoard, WeekTotals, peopleLabel } from "./week"
 
 type Same = Partial<Record<Loc, string>>
@@ -202,7 +202,7 @@ export function RecipePage({ loc, recipe: r, same }: { loc: Loc; recipe: Recipe;
                 ))}
                 {r.allergens.map((a) => (
                   <span className="p-pill p-pill--warn" key={a}>
-                    {t.recipe.contains}: {t.labels.allergens[a as keyof typeof t.labels.allergens] ?? a}
+                    {t.recipe.contains}{ed(loc).lang === "fr" ? "\u00a0: " : ": "}{t.labels.allergens[a as keyof typeof t.labels.allergens] ?? a}
                   </span>
                 ))}
               </div>
@@ -376,25 +376,27 @@ function PlanLinks({ loc, keys, current, extra = [] }: { loc: Loc; keys: PlanKey
   )
 }
 
-/** Links to the budget ladder of an edition (Spain only for now): the page that lists them all, then each menu. */
+/** Links to the budget ladder of an edition that has one: the page that lists them all, then each menu. */
 export function budgetLinks(loc: Loc, current?: string): ExtraLink[] {
-  if (!hasBudgetHub(loc)) return []
+  const c = pagesOf(loc)
+  if (!c || !hasBudgetHub(loc)) return []
   return [
-    ...(current === BUDGET_HUB_SLUG ? [] : [{ href: url.plan(loc, BUDGET_HUB_SLUG), label: BUDGET_HUB_ES.h1 }]),
-    ...budgetPlans(loc).filter((b) => b.slug !== current).map((b) => ({ href: url.plan(loc, b.slug), label: BUDGET_ES[b.slug].h1 })),
+    ...(current === c.budget.hubSlug ? [] : [{ href: budgetHubUrl(loc), label: c.budget.hub.h1 }]),
+    ...budgetPlans(loc).filter((b) => b.slug !== current).map((b) => ({ href: url.plan(loc, b.slug), label: budgetPlanText(loc, b).h1 })),
   ]
 }
 
-/** The fact pages of the Spain edition, as links under a plan. */
+/** The fact pages of an edition that has them, as links under a plan. */
 export function FactLinks({ loc }: { loc: Loc }) {
-  if (loc !== "es") return null
+  const c = pagesOf(loc)
+  if (!c) return null
   return (
     <>
-      <h2 className="p-subhead">{PLAN_ES.factLinks}</h2>
+      <h2 className="p-subhead">{c.plan.factLinks}</h2>
       <ul className="pp-planlinks">
         {FACT_DOCS.map((d) => (
           <li key={d}>
-            <Link href={factUrl(d)}>{FACT_NAV_ES[d]} <IconArrow size={15} /></Link>
+            <Link href={factUrl(loc, d)}>{c.facts.nav[d]} <IconArrow size={15} /></Link>
           </li>
         ))}
       </ul>
@@ -411,7 +413,7 @@ export function PlansIndexPage({ loc, same }: { loc: Loc; same: Same }) {
     <Shell loc={loc} ct="plans" same={same} footerHubs={featuredHubs(loc)}>
       <PageHead
         crumbs={[{ name: t.crumbs.home, path: url.home(loc) }, { name: t.nav.plans, path: "" }]}
-        eyebrow={planEs(loc, week, {})?.eyebrow ?? fill(t.plans.week, weekVars())}
+        eyebrow={planExtra(loc, week, {})?.eyebrow ?? fill(t.plans.week, weekVars())}
         title={t.plans.indexH1}
         lead={t.plans.indexLead}
         variant="plan"
@@ -428,7 +430,7 @@ export function PlansIndexPage({ loc, same }: { loc: Loc; same: Same }) {
       />
       <section className="p-section pl-main">
         <div className="p-wrap">
-          <WeekTotals loc={loc} plan={week} ticketLabel={loc === "es" ? PLAN_ES.ticketHead : undefined} />
+          <WeekTotals loc={loc} plan={week} ticketLabel={pagesOf(loc)?.plan.ticketHead} />
           <div className="pl-headrow">
             <h2 className="p-h2">{planText(loc, "week").h1}</h2>
             <Link href={url.plan(loc, planSlug(loc, "week"))} className="p-btn p-btn--ghost">
@@ -464,14 +466,15 @@ export function PlanPage({
   same: Same
   planKey?: PlanKey
   store?: Store
-  /** A menu of the budget ladder (Spain only for now). */
+  /** A menu of the edition's budget ladder. */
   budget?: BudgetPlan
 }) {
   const t = T(loc)
   const text = store ? storePlanText(loc, store) : budget ? budgetPlanText(loc, budget) : planText(loc, planKey!)
   const plan: Plan = store ? storePlan(loc, store.slug) : budget ? budgetPlanFor(loc, budget) : planFor(loc, planKey!)
-  // Spain: the dated week, the ticket in whole packs and the texts built from this page's own menu.
-  const es = planEs(loc, plan, { store, budget, main: planKey === "week" })
+  // With the copy of the edition's language: the dated week, the ticket in whole packs and the texts built from this page's own menu.
+  const es = planExtra(loc, plan, { store, budget, main: planKey === "week" })
+  const P = es ? pagesOf(loc)!.plan : undefined
   const v = { ...vars(loc), store: store?.name ?? "", people: peopleLabel(loc, plan.people) }
   const dishes = plan.meals.map((m) => m.recipe)
   const ct = store ? "store" : "plan"
@@ -506,13 +509,13 @@ export function PlanPage({
 
       <section className="p-section pl-main">
         <div className="p-wrap">
-          <WeekTotals loc={loc} plan={plan} ticketLabel={es ? PLAN_ES.ticketHead : undefined} />
-          {es && plan.ticket && (
+          <WeekTotals loc={loc} plan={plan} ticketLabel={P?.ticketHead} />
+          {P && plan.ticket && (
             <p className="pp-samplenote pl-ticketnote">
               <span>
-                {PLAN_ES.servingsLabel} <strong>{ed(loc).money(plan.total)}</strong>.{" "}
-                {fill(PLAN_ES.ticketRest, { staples: ed(loc).money(plan.ticket.staples) })}{" "}
-                <Link href={factUrl("coste")}>{PLAN_ES.how}</Link>
+                {P.servingsLabel} <strong>{ed(loc).money(plan.total)}</strong>.{" "}
+                {fill(P.ticketRest, { staples: ed(loc).money(plan.ticket.staples) })}{" "}
+                <Link href={factUrl(loc, "cost")}>{P.how}</Link>
               </span>
             </p>
           )}
@@ -536,14 +539,14 @@ export function PlanPage({
             </aside>
           </div>
 
-          <h2 className="p-subhead pl-gap">{es ? PLAN_ES.scaleTitle : t.plans.scale}</h2>
+          <h2 className="p-subhead pl-gap">{P ? P.scaleTitle : t.plans.scale}</h2>
           <ul className="p-facts pp-facts--row pl-scale">
-            {es
+            {es && P
               ? es.scale.map((s) => (
                   <li key={s.n} className={s.n === plan.people ? "is-current" : undefined}>
                     <strong>{ed(loc).money(s.ticket)}</strong>
-                    <span>{peopleLabel(loc, s.n)} · {PLAN_ES.scaleTicket}</span>
-                    <span>{fill(PLAN_ES.scaleServings, { price: ed(loc).money(s.servings) })}</span>
+                    <span>{peopleLabel(loc, s.n)} · {P.scaleTicket}</span>
+                    <span>{fill(P.scaleServings, { price: ed(loc).money(s.servings) })}</span>
                   </li>
                 ))
               : scale.map((s) => (
@@ -552,7 +555,7 @@ export function PlanPage({
                   </li>
                 ))}
           </ul>
-          {es && <p className="p-fineprint">{PLAN_ES.scaleNote} <Link href={factUrl("coste")}>{PLAN_ES.how}</Link>.</p>}
+          {P && <p className="p-fineprint">{P.scaleNote} <Link href={factUrl(loc, "cost")}>{P.how}</Link>.</p>}
           {store && <p className="p-fineprint">{fill(t.plans.costNote, v)}</p>}
         </div>
       </section>

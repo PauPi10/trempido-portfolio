@@ -3028,3 +3028,33 @@ main > .pl-band:last-child { margin-bottom: clamp(18px, 3vw, 40px); }
 .pick-theme .pe-prose p + p { margin-top: 12px; }
 .pick-theme .pe-prose .pp-planlinks { list-style: none; }
 .pick-theme .pe-ticket { rotate: 2deg; margin: 6px auto 44px; max-width: 420px; box-shadow: 0 30px 44px -30px rgba(27, 51, 9, 0.6); }
+
+/* German capitalises every noun: the lowercase headline style of the other
+   languages would misspell them, so German keeps the case the copy is written in. */
+html[lang^="de"] .pick-theme *:not(.h-eyebrow):not(.p-eyebrow) {
+  text-transform: none;
+}
+html[lang^="de"] .pick-theme :is(.h-eyebrow, .p-eyebrow, .d-kicker, .w-cards__day, .d-today__day, .h-plan__name, .h-plan__flag) {
+  text-transform: uppercase;
+}
+
+/* ── fixes after the country reviews ───────────────────────────
+   Questions are sentences ("Can I…?", brand names): they keep the case
+   they are written in, in every language. */
+.pick-theme .p-faq summary {
+  text-transform: none;
+}
+/* The Apple mark and its label stay on one line in the footer button. */
+.pick-theme .p-footer .p-btn {
+  white-space: nowrap;
+}
+/* Budget index on phones: the "what it covers" column needs room. */
+.pick-theme .pp-tablewrap table th:nth-child(2),
+.pick-theme .pp-tablewrap table td:nth-child(2) {
+  min-width: 15ch;
+}
+/* Lists inside long-form pages keep their bullets on every width. */
+.pick-theme .p-prose ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}

@@ -26,7 +26,7 @@ export const fr: Dict = {
     recipes: "Recettes",
     ideas: "Idées repas",
     how: "Comment ça marche",
-    pricing: "Tarifs",
+    pricing: "Prix",
     faq: "Questions",
     get: "Télécharger l'app",
     menu: "Menu",
@@ -34,7 +34,7 @@ export const fr: Dict = {
   },
 
   cta: {
-    primary: "Essaie Pick gratuitement 3 jours",
+    primary: "Essaie Pick 3 jours gratuitement",
     short: "Télécharger Pick",
     under: "3 jours d'essai gratuit, puis {yearly} par an. Tu arrêtes quand tu veux. Sans compte.",
     sticky: "Tes repas de la semaine, réglés en 3 minutes",
@@ -52,9 +52,9 @@ export const fr: Dict = {
 
   home: {
     title: "Pick : menu de la semaine avec liste de courses et budget",
-    description: "Pick planifie tes repas de midi et du soir pour la semaine selon ton budget et ton régime, puis rédige la liste de courses avec un coût estimé. {n} recettes pour la {country}. App iPhone, 3 jours d'essai gratuit, sans compte.",
+    description: "Pick planifie tes repas de midi et du soir selon ton budget et rédige la liste de courses avec un coût estimé. App iPhone, 3 jours d'essai gratuit.",
     eyebrow: "Planificateur de repas pour iPhone",
-    h1a: "on mange quoi ce soir ?",
+    h1a: "quoi manger ce soir ?",
     h1b: "réglé pour la semaine",
     lead: "Donne à Pick ton budget, ton régime et le nombre de personnes à table. Il planifie tes repas de midi et du soir pour la semaine et rédige une seule liste de courses, avec un coût estimé pour chaque article.",
     trust1: "Sans compte, sans inscription",
@@ -96,9 +96,9 @@ export const fr: Dict = {
     f4t: "Des portions à ton appétit",
     f4b: "Pick demande combien vous êtes et si vous mangez peu ou beaucoup, puis adapte chaque quantité et chaque coût.",
     f5t: "Change un plat d'un geste",
-    f5b: "Un plat ne te tente pas ? Un geste suffit pour le remplacer. Garde ceux qui te plaisent et dis à Pick ce que tu n'aimes pas, il arrêtera de te le proposer.",
+    f5b: "Un plat ne te tente pas ? Un geste suffit pour le remplacer. Garde ceux qui te plaisent et dis à Pick ce que tu n'aimes pas, il arrêtera de te le proposer.",
     f6t: "Régimes, allergies et ta cuisine",
-    f6b: "Végétarien, végan ou pescétarien, huit allergènes, les protéines que tu aimes et les appareils que tu as. Uniquement des plats que tu peux vraiment préparer.",
+    f6b: "Végétarien, vegan ou pescétarien, huit allergènes, les protéines que tu aimes et les appareils que tu as. Uniquement des plats que tu peux vraiment préparer.",
     f7t: "Les macros de chaque plat",
     f7b: "Calories, protéines, glucides et lipides par portion, sur chaque recette.",
     f8t: "Sans compte, même hors ligne",
@@ -116,10 +116,10 @@ export const fr: Dict = {
 
     booksEyebrow: "Le livre de recettes",
     booksTitle: "{n} recettes pour la {country}",
-    booksLead: "Chacune avec sa photo, son temps de préparation, ses macros et un coût estimé par portion. Tout le livre est dans l'app ; ici, tu en as un aperçu.",
+    booksLead: "Chacune avec sa photo, son temps de préparation, ses macros et un coût estimé par portion. Tout le livre est dans l'app ; ici, tu en as un aperçu.",
     booksCta: "Voir un aperçu des {n} recettes",
 
-    priceEyebrow: "Tarifs",
+    priceEyebrow: "Prix",
     priceTitle: "3 jours d'essai gratuit",
     priceLead: "Pick est payant et on préfère te le dire tout de suite. Tu vois ta semaine avant de payer quoi que ce soit, et la formule annuelle commence par 3 jours d'essai gratuit.",
     yearlyName: "Annuel",
@@ -145,11 +145,11 @@ export const fr: Dict = {
   faq: [
     {
       q: "Pick est-il gratuit ?",
-      a: "Non. Pick est une app sur abonnement : {yearly} par an, avec 3 jours d'essai gratuit pour les nouveaux abonnés, ou {weekly} par semaine sans essai. Tu vois ta semaine avant de payer, et tu peux résilier à tout moment depuis ton compte Apple.",
+      a: "Non. Pick est une app sur abonnement : {yearly} par an, avec 3 jours d'essai gratuit pour les nouveaux abonnés, ou {weekly} par semaine sans essai. Tu vois ta semaine avant de payer, et tu peux résilier à tout moment depuis ton compte Apple.",
     },
     {
       q: "Les prix sont-ils ceux des supermarchés ?",
-      a: "Ce sont des estimations. Pick utilise un tableau de prix habituels en 2026 pour la {country}, paquet par paquet, pour calculer ce que coûte une semaine. Le total sera proche, mais ce n'est pas le prix en temps réel d'une enseigne précise, et choisir un autre supermarché ne le change pas.",
+      a: "Ce sont des estimations. Pick utilise un tableau de prix habituels en 2026 pour la {country}, paquet par paquet, pour calculer ce que coûte une semaine. Le total donne un ordre de grandeur : ce n'est pas le prix en temps réel d'une enseigne précise, et choisir un autre supermarché ne le change pas.",
     },
     {
       q: "Faut-il créer un compte ?",
@@ -161,7 +161,7 @@ export const fr: Dict = {
     },
     {
       q: "Pick tient-il compte des régimes et des allergies ?",
-      a: "Pick filtre les régimes végétarien, végan et pescétarien, ainsi que huit allergènes : gluten, lait, œuf, fruits à coque, soja, sésame, poisson et crustacés. Le filtre allergènes est indicatif et se base sur la recette. Vérifie toujours l'étiquette de ce que tu achètes.",
+      a: "Pick filtre les régimes végétarien, vegan et pescétarien, ainsi que huit allergènes : gluten, lait, œuf, fruits à coque, soja, sésame, poisson et crustacés. Le filtre allergènes est indicatif et se base sur la recette. Vérifie toujours l'étiquette de ce que tu achètes.",
     },
     {
       q: "Quels supermarchés sont proposés ?",
@@ -169,11 +169,11 @@ export const fr: Dict = {
     },
     {
       q: "Combien y a-t-il de recettes ?",
-      a: "{n} dans le livre de recettes pour la {country}, et plus de {total} tous pays confondus. Chaque pays a ses propres recettes, dans ses propres unités. Ce site en montre un aperçu ; tout le livre est dans l'app.",
+      a: "{n} dans le livre de recettes pour la {country}, et plus de {total} tous pays confondus. Chaque pays a ses propres recettes, dans ses propres unités. Ce site en montre un aperçu ; tout le livre est dans l'app.",
     },
     {
       q: "Existe-t-il une version Android ?",
-      a: "Pas encore. Pick est disponible sur iPhone, avec iOS 17 ou plus récent.",
+      a: "Non. Pick n'existe que sur iPhone, avec iOS 17 ou plus récent.",
     },
     {
       q: "Les photos sont-elles de vraies photos ?",
@@ -182,14 +182,14 @@ export const fr: Dict = {
   ],
 
   recipe: {
-    indexTitle: "Recettes avec coût et macros : un aperçu des {n}",
-    indexDescription: "Un aperçu du livre de recettes Pick pour la {country} : des repas de midi et du soir avec temps de préparation, coût estimé par portion, calories et macros. Les {n} recettes, avec toutes leurs étapes, sont dans l'app iPhone.",
+    indexTitle: "Recettes avec coût et macros : un aperçu des {n}",
+    indexDescription: "Un aperçu des {n} recettes de Pick pour la {country} : midi et soir, avec temps, coût estimé par portion et macros. Tout le livre est dans l'app.",
     indexH1: "un aperçu des {n} recettes",
     indexLead: "Des repas de midi et du soir tirés du livre pour la {country}, chacun avec son temps de préparation, son coût estimé par portion et ses macros. Ouvre une recette pour voir les ingrédients et la première étape.",
     browse: "Parcourir par",
     az: "Recettes à découvrir, de A à Z",
-    title: "{name} : recette, coût et valeurs nutritionnelles",
-    description: "{name} : {minutes} minutes, environ {price} par portion, {kcal} kcal et {protein} g de protéines. Ici : les ingrédients, le coût estimé et les macros. La préparation complète est dans l'app Pick.",
+    title: "{name} : recette et coût",
+    description: "{name} : {minutes} minutes, environ {price} par portion, {kcal} kcal et {protein} g de protéines. Ingrédients et macros ici ; la préparation, dans l'app.",
     intro: "{name} demande {minutes} minutes et coûte environ {price} par portion ({compare} la moyenne de {avg} de ce livre). Une portion apporte {kcal} kcal et {protein} g de protéines.",
     cheaper: "en dessous de",
     dearer: "au-dessus de",
@@ -220,8 +220,8 @@ export const fr: Dict = {
   },
 
   ideas: {
-    indexTitle: "Idées repas : recettes par régime, temps, budget et ingrédient",
-    indexDescription: "Trouve quoi cuisiner : les {n} recettes du livre pour la {country}, classées en repas rapides, recettes pas chères, végétariennes, riches en protéines et plus encore. Tu vois ici un aperçu de chaque groupe avec son coût estimé ; tout le livre est dans l'app Pick.",
+    indexTitle: "Idées repas : recettes par régime, temps et budget",
+    indexDescription: "Quoi cuisiner aujourd'hui en {country} : repas rapides, pas chers, végétariens ou riches en protéines, avec coût estimé. Un aperçu des {n} recettes de Pick.",
     indexH1: "idées repas",
     indexLead: "Toutes les façons de trouver quoi cuisiner cette semaine.",
     count: "recettes",
@@ -240,15 +240,15 @@ export const fr: Dict = {
       cuisine: "Par cuisine",
       star: "Par ingrédient principal",
     },
-    hubDescription: "{title} : {n} recettes dans le livre Pick pour la {country}, à {price} en moyenne par portion. Tu vois ici un aperçu avec temps de préparation, macros et coût estimé ; le reste est dans l'app.",
+    hubDescription: "{title} : {n} recettes Pick pour la {country}, à {price} en moyenne par portion. Aperçu avec temps, macros et coût ; le reste est dans l'app.",
     freeFromNote: "D'après les ingrédients de chaque recette. Vérifie toujours l'étiquette de ce que tu achètes.",
   },
 
   plans: {
     indexTitle: "Menus de la semaine avec liste de courses et coût",
-    indexDescription: "Des menus de la semaine tout faits pour la {country} : pas cher, végétarien, riche en protéines, pour une personne, pour une famille et par supermarché. Chacun avec sa liste de courses et un total estimé. Mis à jour chaque semaine.",
+    indexDescription: "Des menus de la semaine tout faits pour la {country} : pas cher, végétarien, famille et par supermarché, avec liste de courses et total estimé.",
     indexH1: "menus de la semaine",
-    indexLead: "Des semaines toutes prêtes : les plats, le coût estimé et la liste de courses. De nouveaux menus chaque lundi. Tu en veux un à ton budget et selon ton régime ? C'est le rôle de l'app.",
+    indexLead: "Des semaines toutes prêtes : les plats, le coût estimé et la liste de courses. De nouveaux menus chaque lundi. Tu en veux un à ton budget et selon ton régime ? C'est le rôle de l'app.",
     byGoal: "Par budget et par ménage",
     byDiet: "Par régime et par style",
     byStore: "Par supermarché",
@@ -287,7 +287,7 @@ export const fr: Dict = {
     faqHow: "Comment ce menu de la semaine est-il composé ?",
     faqHowA: "Il est tiré des {n} recettes du livre Pick pour la {country}, avec les mêmes règles que l'app : aucun ingrédient principal répété dans la semaine et des types de plats bien répartis. Le menu change chaque lundi.",
     faqCost: "Le coût est-il fiable ?",
-    faqCostA: "C'est une estimation : chaque plat a un coût par portion calculé à partir des prix habituels des supermarchés en 2026 pour la {country}. Ton total réel sera proche, pas identique.",
+    faqCostA: "C'est une estimation : chaque plat a un coût par portion calculé à partir des prix habituels des supermarchés en 2026 pour la {country}. Ton ticket réel ne sera pas identique : il dépend du magasin et de la semaine.",
     faqChange: "Peut-on changer les plats ou le nombre de personnes ?",
     faqChangeA: "Sur cette page, le menu est fixe. Dans l'app Pick, tu règles ton budget, ton ménage et ton régime, tu remplaces n'importe quel plat d'un geste et tu reçois la liste de courses en paquets entiers.",
   },
@@ -302,14 +302,14 @@ export const fr: Dict = {
     },
     budget: {
       slug: "pas-cher-{b}-euros",
-      title: "Menu de la semaine pas cher : 5 repas du soir pour 2 à moins de {price}",
-      h1: "une semaine de repas du soir à moins de {price}",
+      title: "Menu de la semaine pas cher pour 2 : moins de {price}",
+      h1: "menu de la semaine pas cher à moins de {price}",
       lead: "Cinq repas du soir pour deux qui restent sous {price} au total, composés avec les plats les moins chers du livre, sans répéter un ingrédient principal.",
     },
     "budget-mid": {
       slug: "pas-cher-{b}-euros",
       title: "Menu de la semaine pour 2 à moins de {price}",
-      h1: "une semaine de repas du soir à moins de {price}",
+      h1: "menu de la semaine pour deux à moins de {price}",
       lead: "Cinq repas du soir pour deux avec un budget de {price} : un peu plus de marge que le menu le moins cher, donc plus de variété.",
     },
     family: {
@@ -320,7 +320,7 @@ export const fr: Dict = {
     },
     "for-one": {
       slug: "pour-une-personne",
-      title: "Menu de la semaine pour une personne : 5 repas du soir en solo",
+      title: "Menu de la semaine pour une personne : 5 repas du soir",
       h1: "menu de la semaine pour une personne",
       lead: "Cinq repas du soir pour une personne, avec des quantités et un coût calculés pour une seule portion.",
     },
@@ -350,27 +350,27 @@ export const fr: Dict = {
     },
     "high-protein": {
       slug: "riche-en-proteines",
-      title: "Menu de la semaine riche en protéines : 5 repas à 30 g de protéines ou plus",
+      title: "Menu de la semaine riche en protéines : 30 g par repas",
       h1: "menu de la semaine riche en protéines",
       lead: "Cinq repas du soir pour deux avec au moins 30 g de protéines par portion.",
     },
     "low-calorie": {
       slug: "peu-calorique",
-      title: "Menu de la semaine peu calorique : 5 repas à moins de 500 kcal",
+      title: "Menu de la semaine peu calorique : moins de 500 kcal",
       h1: "menu de la semaine peu calorique",
       lead: "Cinq repas du soir pour deux, chacun à 500 kcal maximum par portion.",
     },
     quick: {
       slug: "rapide",
-      title: "Menu de la semaine rapide : 5 repas prêts en 25 minutes maximum",
+      title: "Menu de la semaine rapide : prêt en 25 minutes maximum",
       h1: "menu de la semaine rapide",
       lead: "Cinq repas du soir pour deux, chacun sur la table en 25 minutes maximum.",
     },
     store: {
       slug: "{store}",
-      title: "Menu de la semaine {store} : 5 repas avec liste de courses",
+      title: "Menu de la semaine {store} avec liste de courses",
       h1: "menu de la semaine {store}",
-      lead: "Une semaine de cinq repas du soir pour deux, pour celles et ceux qui font leurs courses chez {store}, avec un coût estimé et une liste de courses classée par rayon.",
+      lead: "Cinq repas du soir pour deux, pour qui fait ses courses chez {store}, avec coût estimé et liste de courses par rayon.",
     },
   },
 

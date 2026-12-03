@@ -15,7 +15,6 @@ const TREMPIDO_HOSTS = ['www.trempido.com', 'trempido.com']
 const PICK_HOST = 'pickplanner.com'
 const PICK_HOSTS = [PICK_HOST, `www.${PICK_HOST}`]
 const PICK_LOCS = 'uk|au|es|de|it|nl|be-fr|be'
-const PICK_ROOT_EDITION = 'es'
 const PICK = `https://${PICK_HOST}`
 
 const nextConfig = {
@@ -63,10 +62,6 @@ const nextConfig = {
 
       // www.pickplanner.com → apex
       { source: '/:path*', has: [{ type: 'host', value: PICK_HOSTS[1] }], destination: `${PICK}/:path*`, permanent: true },
-      // Until the US edition is live (PUBLISHED in lib/pick/site.ts), the root
-      // of the domain sends visitors to the first published edition. Temporary
-      // on purpose: "/" becomes the English home later.
-      ...PICK_HOSTS.map((host) => ({ source: '/', has: [{ type: 'host', value: host }], destination: `/${PICK_ROOT_EDITION}`, permanent: false })),
       // on pickplanner.com the internal tree is never a public URL
       { source: '/pick/us', has: [{ type: 'host', value: PICK_HOST }], destination: `${PICK}/`, permanent: true },
       { source: '/pick/us/:path*', has: [{ type: 'host', value: PICK_HOST }], destination: `${PICK}/:path*`, permanent: true },

@@ -37,13 +37,13 @@ export const it: Dict = {
   },
 
   home: {
-    title: "Pick: menu settimanale con lista della spesa e budget",
-    description: "Pick organizza pranzi e cene della settimana in base al tuo budget e alla tua dieta, poi scrive la lista della spesa con il costo stimato. {n} ricette, edizione {country}. App per iPhone, 3 giorni di prova gratuita, senza account.",
+    title: "Pick: l'app del menu settimanale con lista della spesa",
+    description: "Pick organizza pranzi e cene della settimana sul tuo budget e scrive la lista della spesa con il costo stimato. Per iPhone, 3 giorni di prova gratuita.",
     eyebrow: "Pianificatore pasti per iPhone",
     h1a: "cosa cucino stasera?",
-    h1b: "deciso per la settimana",
+    h1b: "già deciso da lunedì",
     lead: "Di' a Pick il tuo budget, la tua dieta e per quante persone cucini. Organizza pranzi e cene della settimana e scrive un'unica lista della spesa, con il costo stimato di ogni prodotto.",
-    trust1: "Senza account, senza registrazione",
+    trust1: "Senza account né registrazione",
     trust2: "{n} ricette pensate per chi cucina in {country}",
     trust3: "{n} supermercati",
     phoneLabel: "la tua settimana",
@@ -55,7 +55,7 @@ export const it: Dict = {
     statStores: "catene di supermercati tra cui scegliere",
 
     problemEyebrow: "Il problema",
-    problemTitle: "sono le sette di sera e nessuno sa cosa c'è per cena",
+    problemTitle: "sono le sette e mezza e nessuno sa cosa c'è per cena",
     problemBody: "Così ordini a domicilio, oppure compri le solite cinque cose, oppure la domenica mezzo frigo finisce nella spazzatura. Organizzare la settimana risolve tutte e tre le cose, ma ci vuole un'ora che nessuno ha. Quell'ora la fa Pick al posto tuo.",
 
     howEyebrow: "Come funziona",
@@ -96,7 +96,7 @@ export const it: Dict = {
     weekCta: "Guarda il menu completo e la lista della spesa",
 
     storesEyebrow: "Il tuo supermercato",
-    storesTitle: "organizzato intorno a dove fai la spesa",
+    storesTitle: "pensato per il supermercato dove fai la spesa",
     storesLead: "Scegli la catena dove vai di solito e Pick impagina la lista della spesa come lo scontrino di quel supermercato. Toccane una per vedere una settimana di esempio.",
     storesNote: "Nomi e loghi dei supermercati appartengono ai rispettivi proprietari. Pick non è affiliata, sponsorizzata né approvata da nessuno di loro. I costi sono stime valide in {country}, non i prezzi di una catena precisa.",
 
@@ -112,7 +112,7 @@ export const it: Dict = {
     yearlyFlag: "3 giorni di prova gratuita",
     perYear: "/ anno",
     perWeek: "/ settimana",
-    yearlyBadge: "sono {price} a settimana",
+    yearlyBadge: "equivale a {price} a settimana",
     yearlySub: "{yearly} addebitati una volta all'anno dopo la prova",
     weeklyName: "Settimanale",
     weeklySub: "Addebito ogni settimana. Senza prova gratuita.",
@@ -135,7 +135,7 @@ export const it: Dict = {
     },
     {
       q: "I prezzi sono quelli veri del supermercato?",
-      a: "Sono stime. Pick usa una tabella di prezzi tipici del 2026 in {country}, confezione per confezione, per calcolare quanto costa una settimana. Il totale ci andrà vicino, ma non è il prezzo aggiornato di una catena precisa, e scegliere un altro supermercato non lo cambia.",
+      a: "Sono stime. Pick usa una tabella di prezzi tipici del 2026 in {country}, confezione per confezione, per calcolare quanto costa una settimana. Serve a farti un'idea realistica della spesa, ma non è il prezzo aggiornato di una catena precisa, e scegliere un altro supermercato non lo cambia.",
     },
     {
       q: "Serve un account?",
@@ -159,7 +159,7 @@ export const it: Dict = {
     },
     {
       q: "Esiste una versione per Android?",
-      a: "Non ancora. Pick è per iPhone, con iOS 17 o successivo.",
+      a: "No. Pick esiste solo per iPhone, con iOS 17 o successivo.",
     },
     {
       q: "Le foto sono vere?",
@@ -169,13 +169,13 @@ export const it: Dict = {
 
   recipe: {
     indexTitle: "Ricette con costo e macro: un assaggio delle {n}",
-    indexDescription: "Un assaggio del ricettario di Pick, edizione {country}: pranzi e cene con tempo di preparazione, costo stimato a porzione, calorie e macro. Tutte le {n} ricette, con ogni passaggio, sono nell'app per iPhone.",
+    indexDescription: "Un assaggio delle {n} ricette di Pick: pranzi e cene con tempo, costo stimato a porzione e macro. Il ricettario completo, passo per passo, è nell'app.",
     indexH1: "un assaggio delle {n} ricette",
     indexLead: "Pranzi e cene dell'edizione {country}, ognuno con tempo di preparazione, costo stimato a porzione e macro. Aprine una per vedere gli ingredienti e come si comincia.",
     browse: "Cerca per",
     az: "Ricette di assaggio, dalla A alla Z",
-    title: "{name}: ricetta, costo e macro",
-    description: "{name}: {minutes} minuti, circa {price} a porzione, {kcal} kcal e {protein} g di proteine. Qui trovi ingredienti, costo stimato e macro; il procedimento completo è nell'app Pick.",
+    title: "{name}: ricetta e costo",
+    description: "{name}: {minutes} minuti, circa {price} a porzione, {kcal} kcal e {protein} g di proteine. Ingredienti e costo stimato qui; tutti i passaggi nell'app Pick.",
     intro: "{name} si prepara in {minutes} minuti e costa circa {price} a porzione ({compare} la media di {avg} di questo ricettario). Una porzione ha {kcal} kcal e {protein} g di proteine.",
     cheaper: "sotto",
     dearer: "sopra",
@@ -207,7 +207,7 @@ export const it: Dict = {
 
   ideas: {
     indexTitle: "Cosa cucino? Ricette per dieta, tempo, budget e ingrediente",
-    indexDescription: "Trova cosa cucinare: le {n} ricette dell'edizione {country} divise in veloci, economiche, vegetariane, proteiche e altro ancora. Qui vedi un assaggio di ogni gruppo con il costo stimato; il ricettario completo è nell'app Pick.",
+    indexDescription: "Cosa cucinare oggi: ricette veloci, economiche, vegetariane o proteiche, con il costo stimato. Un assaggio delle {n} ricette dell'app Pick.",
     indexH1: "idee per cucinare",
     indexLead: "Tutti i modi per decidere cosa cucinare questa settimana.",
     count: "ricette",
@@ -226,13 +226,13 @@ export const it: Dict = {
       cuisine: "Per cucina",
       star: "Per ingrediente principale",
     },
-    hubDescription: "{title}: {n} ricette nel ricettario Pick, edizione {country}, in media {price} a porzione. Qui vedi un assaggio con tempo di preparazione, macro e costo stimato; le altre sono nell'app.",
+    hubDescription: "{title}: {n} ricette in Pick, in media {price} a porzione. Guarda un assaggio con tempo, macro e costo stimato; le altre sono nell'app.",
     freeFromNote: "In base agli ingredienti di ogni ricetta. Controlla sempre l'etichetta di quello che compri.",
   },
 
   plans: {
-    indexTitle: "Menu settimanale: menu già pronti con lista della spesa e costo",
-    indexDescription: "Menu settimanali già pronti, edizione {country}: economico, vegetariano, proteico, per una persona, per la famiglia e per supermercato. Ognuno con lista della spesa e totale stimato. Aggiornati ogni settimana.",
+    indexTitle: "Menu settimanale con lista della spesa e costo stimato",
+    indexDescription: "Menu settimanali già pronti: economico, vegetariano, per la famiglia e per supermercato, con lista della spesa e totale stimato. Nuovi ogni lunedì.",
     indexH1: "menu settimanali",
     indexLead: "Settimane già pronte: i piatti, il costo stimato e la lista della spesa. Nuovi menu ogni lunedì. Ne vuoi uno fatto sul tuo budget e sulla tua dieta? Per quello c'è l'app.",
     byGoal: "Per budget e numero di persone",
@@ -260,7 +260,7 @@ export const it: Dict = {
     storeNote: "Questa è una settimana di esempio per chi fa la spesa da {store}. I costi sono stime valide in {country}, non i prezzi di {store}. Pick non è affiliata a {store}.",
     people1: "1 persona",
     peopleN: "{n} persone",
-    scale: "Quanto costa per altre famiglie",
+    scale: "Quanto costa se siete di più o di meno",
     more: "Altri menu settimanali",
     aisles: {
       Produce: "Frutta e verdura",
@@ -273,7 +273,7 @@ export const it: Dict = {
     faqHow: "Come viene composto questo menu settimanale?",
     faqHowA: "È scelto tra le {n} ricette del ricettario Pick, edizione {country}, con le stesse regole dell'app: nessun ingrediente principale ripetuto nella settimana e tipi di piatto ben distribuiti. Il menu cambia ogni lunedì.",
     faqCost: "Quanto è preciso il costo?",
-    faqCostA: "È una stima: ogni piatto ha un costo a porzione calcolato sui prezzi tipici dei supermercati in {country} nel 2026. Il totale reale sarà vicino, non identico.",
+    faqCostA: "È una stima: ogni piatto ha un costo a porzione calcolato sui prezzi tipici dei supermercati in {country} nel 2026. Quello che paghi davvero cambia da negozio a negozio e da una settimana all'altra.",
     faqChange: "Posso cambiare i piatti o il numero di persone?",
     faqChangeA: "In questa pagina il menu è fisso. Nell'app Pick imposti il tuo budget, quanti siete e la tua dieta, cambi qualsiasi piatto con un tocco e ottieni la lista della spesa in confezioni intere.",
   },
@@ -282,7 +282,7 @@ export const it: Dict = {
   planDefs: {
     week: {
       slug: "questa-settimana",
-      title: "Menu settimanale di questa settimana: 5 cene per 2",
+      title: "Menu settimanale: 5 cene per 2 questa settimana",
       h1: "il menu di questa settimana",
       lead: "Cinque cene per due persone, con il costo stimato e la lista della spesa completa.",
     },
@@ -294,25 +294,25 @@ export const it: Dict = {
     },
     "budget-mid": {
       slug: "economico-{b}-euro",
-      title: "Menu settimanale per 2 sotto i {price}: 5 cene con lista della spesa",
+      title: "Menu settimanale per 2 persone sotto i {price}",
       h1: "una settimana di cene sotto i {price}",
       lead: "Cinque cene per due con un budget di {price}: un po' più di margine rispetto al menu più economico, quindi più varietà.",
     },
     family: {
       slug: "famiglia-di-4",
-      title: "Menu settimanale per una famiglia di 4: 5 cene con lista della spesa",
+      title: "Menu settimanale per famiglia: 5 cene per 4 persone",
       h1: "menu settimanale per una famiglia di 4",
       lead: "Cinque cene che mettono d'accordo tutta la famiglia, per quattro persone, con il costo stimato e un'unica lista della spesa per tutto.",
     },
     "for-one": {
       slug: "per-uno",
-      title: "Menu settimanale per una persona: 5 cene per chi cucina per sé",
+      title: "Menu settimanale per una persona: 5 cene per chi vive solo",
       h1: "menu settimanale per una persona",
       lead: "Cinque cene per una persona, con dosi e costo calcolati su una porzione sola.",
     },
     "full-week": {
       slug: "7-giorni",
-      title: "Menu settimanale completo: pranzo e cena per 7 giorni, per 2",
+      title: "Menu settimanale completo: pranzo e cena per 7 giorni",
       h1: "menu settimanale di 7 giorni",
       lead: "Pranzo e cena per sette giorni, per due persone: quattordici pasti, una sola lista della spesa.",
     },
@@ -336,7 +336,7 @@ export const it: Dict = {
     },
     "high-protein": {
       slug: "proteico",
-      title: "Menu settimanale proteico: 5 cene con almeno 30 g di proteine",
+      title: "Menu settimanale proteico: 5 cene con 30 g di proteine o più",
       h1: "menu settimanale proteico",
       lead: "Cinque cene per due con almeno 30 g di proteine a porzione.",
     },
@@ -356,7 +356,7 @@ export const it: Dict = {
       slug: "{store}",
       title: "Menu settimanale {store}: 5 cene con lista della spesa",
       h1: "menu settimanale {store}",
-      lead: "Una settimana di cinque cene per due per chi fa la spesa da {store}, con il costo stimato e la lista della spesa divisa per reparto.",
+      lead: "Cinque cene per due per chi fa la spesa da {store}, con il costo stimato e la lista della spesa divisa per reparto.",
     },
   },
 
@@ -408,7 +408,7 @@ export const it: Dict = {
   compare: {
     indexTitle: "Pick a confronto con le altre app per il menu settimanale",
     indexH1: "pick e le altre app per il menu settimanale",
-    indexLead: "Appunti onesti, fianco a fianco, su cosa distingue Pick dalle app con cui viene di solito confrontata.",
+    indexLead: "Un confronto onesto, punto per punto, tra Pick e le app a cui viene di solito accostata.",
     feature: "Funzione",
     yes: "Sì",
     no: "No",

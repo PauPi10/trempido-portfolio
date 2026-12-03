@@ -31,7 +31,7 @@ export type Extra = {
 
 export const EXTRA: Record<Lang, Extra> = {
   en: {
-    greeting: "Good evening", chef: "Chef!", today: "Today", rest: "the rest of the week", approx: "Approx. cost", of: "of {price}",
+    greeting: "Good evening", chef: "Chef!", today: "Today", rest: "the rest of the week", approx: "Est. cost", of: "of {price}",
     shop: "Shopping", toBuy: "{n} to buy", ticketHead: "Weekly plan · {people}", ticketTotal: "Total", ticketNote: "Estimated prices · may vary in store",
     thanks: "thanks for cooking at home", mood: "what are you in the mood for?",
     tl: [
@@ -41,9 +41,9 @@ export const EXTRA: Record<Lang, Extra> = {
     ],
     heroTag: "week planned",
     inApp: "In the app", moreInApp: "+{n} more recipes in the app",
-    sampleNote: "These are {n} of the {total} recipes. The rest, and every step, are in the app.",
+    sampleNote: "A taste: {n} of the {total} recipes. The rest, and every step of every method, are in the app.",
     lockedTitle: "Finish this recipe in the app",
-    lockedBody: "Every step, quantities scaled to your household and the ingredients already on your shopping list.",
+    lockedBody: "Every step, the quantities scaled to your household and the ingredients already on your shopping list.",
     stepsLeft: "Steps left: {n}",
   },
   es: {
@@ -73,18 +73,18 @@ export const EXTRA: Record<Lang, Extra> = {
     ],
     heroTag: "Woche geplant",
     inApp: "In der App", moreInApp: "+{n} weitere Rezepte in der App",
-    sampleNote: "Das sind {n} von {total} Rezepten. Alle anderen, und jeden Schritt, gibt es in der App.",
+    sampleNote: "Das sind {n} von {total} Rezepten. Alle anderen und jeden einzelnen Schritt gibt es in der App.",
     lockedTitle: "Koch das Rezept in der App zu Ende",
-    lockedBody: "Jeden Schritt, die Mengen passend zu deinem Haushalt und die Zutaten gleich auf deiner Einkaufsliste.",
+    lockedBody: "Mit jedem Schritt, den Mengen passend zu deinem Haushalt und allen Zutaten gleich auf deiner Einkaufsliste.",
     stepsLeft: "Weitere Schritte: {n}",
   },
   it: {
-    greeting: "Buonasera", chef: "Chef!", today: "Oggi", rest: "il resto della settimana", approx: "Costo appross.", of: "di {price}",
-    shop: "Spesa", toBuy: "{n} da comprare", ticketHead: "Piano settimanale · {people}", ticketTotal: "Totale", ticketNote: "Prezzi indicativi · possono variare in negozio",
-    thanks: "grazie per aver cucinato a casa", mood: "di cosa hai voglia?",
+    greeting: "Buonasera", chef: "Chef!", today: "Oggi", rest: "il resto della settimana", approx: "Costo stimato", of: "di {price}",
+    shop: "Spesa", toBuy: "{n} da comprare", ticketHead: "Menu settimanale · {people}", ticketTotal: "Totale", ticketNote: "Prezzi indicativi · possono variare in negozio",
+    thanks: "grazie di cucinare a casa", mood: "di cosa hai voglia?",
     tl: [
-      ["Oggi", "Il tuo piano completo, la lista della spesa e tutto il ricettario, sbloccati."],
-      ["Giorno 2", "Un promemoria: la tua prova sta per finire (se hai attivato le notifiche)."],
+      ["Oggi", "Il tuo menu completo, la lista della spesa e tutto il ricettario, sbloccati."],
+      ["Giorno 2", "Un avviso che la prova sta per finire, se hai attivato le notifiche."],
       ["Giorno 3", "L'abbonamento parte a {yearly} all'anno. Se disdici prima, non paghi nulla."],
     ],
     heroTag: "settimana pronta",
@@ -97,26 +97,26 @@ export const EXTRA: Record<Lang, Extra> = {
   nl: {
     greeting: "Goedenavond", chef: "Chef!", today: "Vandaag", rest: "de rest van de week", approx: "Kosten ca.", of: "van {price}",
     shop: "Boodschappen", toBuy: "nog {n} te kopen", ticketHead: "Weekmenu · {people}", ticketTotal: "Totaal", ticketNote: "Richtprijzen · kunnen in de winkel afwijken",
-    thanks: "bedankt voor het thuis koken", mood: "waar heb je zin in?",
+    thanks: "bedankt dat je thuis kookt", mood: "waar heb je zin in?",
     tl: [
       ["Vandaag", "Je volledige weekmenu, je boodschappenlijst en alle recepten, ontgrendeld."],
       ["Dag 2", "Een herinnering dat je proefperiode bijna afloopt, als je meldingen aan hebt staan."],
       ["Dag 3", "Je abonnement start voor {yearly} per jaar. Zeg je eerder op, dan betaal je niets."],
     ],
-    heroTag: "week geregeld",
+    heroTag: "week gepland",
     inApp: "In de app", moreInApp: "Nog {n} recepten in de app",
     sampleNote: "Dit zijn {n} van de {total} recepten. De rest, en elke stap, vind je in de app.",
     lockedTitle: "Maak dit recept af in de app",
     lockedBody: "Elke stap, de hoeveelheden op maat van je huishouden en de ingrediënten meteen op je boodschappenlijst.",
-    stepsLeft: "Stappen te gaan: {n}",
+    stepsLeft: "Resterende stappen: {n}",
   },
   fr: {
-    greeting: "Bonsoir", chef: "Chef !", today: "Aujourd'hui", rest: "le reste de la semaine", approx: "Coût approx.", of: "sur {price}",
+    greeting: "Bonsoir", chef: "Chef !", today: "Aujourd'hui", rest: "le reste de la semaine", approx: "Coût approx.", of: "sur {price}",
     shop: "Courses", toBuy: "{n} à acheter", ticketHead: "Menu de la semaine · {people}", ticketTotal: "Total", ticketNote: "Prix indicatifs · peuvent varier en magasin",
-    thanks: "merci de cuisiner à la maison", mood: "de quoi as-tu envie ?",
+    thanks: "merci de cuisiner à la maison", mood: "de quoi as-tu envie ?",
     tl: [
       ["Aujourd'hui", "Ton menu complet, ta liste de courses et toutes les recettes, débloqués."],
-      ["Jour 2", "Un rappel : ton essai se termine bientôt (si tu as autorisé les notifications)."],
+      ["Jour 2", "Un rappel avant la fin de ton essai, si tu as autorisé les notifications."],
       ["Jour 3", "Ton abonnement démarre à {yearly} par an. Si tu résilies avant, tu ne paies rien."],
     ],
     heroTag: "semaine réglée",
@@ -124,6 +124,6 @@ export const EXTRA: Record<Lang, Extra> = {
     sampleNote: "Voici {n} des {total} recettes. Les autres, et toutes les étapes, sont dans l'app.",
     lockedTitle: "Termine cette recette dans l'app",
     lockedBody: "Toutes les étapes, les quantités adaptées à ton ménage et les ingrédients déjà dans ta liste de courses.",
-    stepsLeft: "Étapes restantes : {n}",
+    stepsLeft: "Étapes restantes : {n}",
   },
 }

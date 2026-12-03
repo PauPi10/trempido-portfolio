@@ -49,6 +49,7 @@ type Edition = {
   flag: string
 }
 
+// Amounts never break across lines: the space next to the € sign is a non-breaking one.
 const comma = (n: number, d = 2) => n.toFixed(d).replace(".", ",")
 
 export const EDITIONS: Record<Loc, Edition> = {
@@ -69,32 +70,32 @@ export const EDITIONS: Record<Loc, Edition> = {
   },
   es: {
     lang: "es", prefix: "/es", hreflang: "es-ES", ogLocale: "es_ES", storefront: "es", market: "es", catalog: "es",
-    currency: "EUR", money: (n) => `${comma(n)} €`, yearly: "34,99 €", weekly: "9,99 €",
+    currency: "EUR", money: (n) => `${comma(n)}\u00a0€`, yearly: "34,99\u00a0€", weekly: "9,99\u00a0€",
     label: "España", country: "España", flag: "🇪🇸",
   },
   de: {
     lang: "de", prefix: "/de", hreflang: "de-DE", ogLocale: "de_DE", storefront: "de", market: "de", catalog: "de",
-    currency: "EUR", money: (n) => `${comma(n)} €`, yearly: "34,99 €", weekly: "9,99 €",
+    currency: "EUR", money: (n) => `${comma(n)}\u00a0€`, yearly: "34,99\u00a0€", weekly: "9,99\u00a0€",
     label: "Deutschland", country: "Deutschland", flag: "🇩🇪",
   },
   it: {
     lang: "it", prefix: "/it", hreflang: "it-IT", ogLocale: "it_IT", storefront: "it", market: "it", catalog: "it",
-    currency: "EUR", money: (n) => `${comma(n)} €`, yearly: "34,99 €", weekly: "9,99 €",
+    currency: "EUR", money: (n) => `${comma(n)}\u00a0€`, yearly: "34,99\u00a0€", weekly: "9,99\u00a0€",
     label: "Italia", country: "Italia", flag: "🇮🇹",
   },
   nl: {
     lang: "nl", prefix: "/nl", hreflang: "nl-NL", ogLocale: "nl_NL", storefront: "nl", market: "nl", catalog: "nl",
-    currency: "EUR", money: (n) => `€ ${comma(n)}`, yearly: "€ 34,99", weekly: "€ 9,99",
+    currency: "EUR", money: (n) => `€\u00a0${comma(n)}`, yearly: "€\u00a034,99", weekly: "€\u00a09,99",
     label: "Nederland", country: "Nederland", flag: "🇳🇱",
   },
   be: {
     lang: "nl", prefix: "/be", hreflang: "nl-BE", ogLocale: "nl_BE", storefront: "be", market: "be", catalog: "be-nl",
-    currency: "EUR", money: (n) => `€ ${comma(n)}`, yearly: "€ 34,99", weekly: "€ 9,99",
+    currency: "EUR", money: (n) => `€\u00a0${comma(n)}`, yearly: "€\u00a034,99", weekly: "€\u00a09,99",
     label: "België", country: "België", flag: "🇧🇪",
   },
   "be-fr": {
     lang: "fr", prefix: "/be-fr", hreflang: "fr-BE", ogLocale: "fr_BE", storefront: "be", market: "be", catalog: "be-fr",
-    currency: "EUR", money: (n) => `${comma(n)} €`, yearly: "34,99 €", weekly: "9,99 €",
+    currency: "EUR", money: (n) => `${comma(n)}\u00a0€`, yearly: "34,99\u00a0€", weekly: "9,99\u00a0€",
     label: "Belgique", country: "Belgique", flag: "🇧🇪",
   },
 }
@@ -110,7 +111,9 @@ export const ALL_LOCS = Object.keys(EDITIONS) as Loc[]
  *
  * When "us" goes live, also remove the "/" → "/es" redirect in next.config.mjs.
  */
-export const PUBLISHED: Loc[] = ["es"]
+const LIVE: Loc[] = ["us", "uk", "au", "es", "de", "it", "nl", "be", "be-fr"]
+// PICK_ALL_EDITIONS=1 (local preview only) shows every edition, to review the ones that are not live yet.
+export const PUBLISHED: Loc[] = process.env.PICK_ALL_EDITIONS ? ALL_LOCS : LIVE
 export const LOCS = PUBLISHED
 export const isPublished = (loc: Loc) => PUBLISHED.includes(loc)
 

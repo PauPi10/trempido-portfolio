@@ -53,6 +53,20 @@ function fixedMatch(loc: Loc, key: FixedHub): (r: Recipe) => boolean {
   }
 }
 
+/**
+ * One dictionary serves every edition of a language, but a few words do not
+ * travel: "fakeaway" is British, in the US it is takeout.
+ */
+const HUB_OVERRIDE: Partial<Record<Loc, Partial<Record<FixedHub, { slug: string; title: string; lead: string }>>>> = {
+  us: {
+    "fast-food": {
+      slug: "takeout-style-recipes",
+      title: "Takeout-style recipes",
+      lead: "{n} takeout favorites you can cook at home, each with its time and estimated cost per serving.",
+    },
+  },
+}
+
 export type Hub = {
   /** Stable id across editions: "quick", "format:pasta", "star:chicken"… */
   key: string
@@ -80,7 +94,7 @@ export function hubs(loc: Loc): Hub[] {
   for (const key of FIXED_HUBS) {
     const list = all.filter(fixedMatch(loc, key))
     if (list.length < MIN) continue
-    const t = d.hubs[key]
+    const t = HUB_OVERRIDE[loc]?.[key] ?? d.hubs[key]
     out.push({ key, group: GROUP[key], slug: fill(t.slug, list.length), title: fill(t.title, list.length), lead: fill(t.lead, list.length), list })
   }
 

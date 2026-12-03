@@ -25,7 +25,8 @@ type PlanDef = {
 }
 
 export const PLAN_DEFS: PlanDef[] = [
-  { key: "week", people: 2, nights: 5 },
+  // The main weekly menu is planned to the edition's everyday budget, like a real user's week would be.
+  { key: "week", people: 2, nights: 5, budget: "mid" },
   { key: "budget", people: 2, nights: 5, budget: "low" },
   { key: "budget-mid", people: 2, nights: 5, budget: "mid" },
   { key: "family", people: 4, nights: 5, filter: (r) => r.vibe === "Family Favs" || r.vibe === "Healthy Comfort" },
@@ -39,11 +40,16 @@ export const PLAN_DEFS: PlanDef[] = [
   { key: "quick", people: 2, nights: 5, filter: (r) => clock(r) <= 25 },
 ]
 
-/** Weekly caps for two people and five dinners, in the edition's currency. */
+/**
+ * Weekly caps for two people and five dinners, in the edition's currency.
+ * Like the ladder below, each amount was checked against 52 consecutive weeks:
+ * the week has to land under it by the serving AND at the checkout (whole
+ * packs), which is why they sit above what the cost per serving alone allows.
+ */
 export const BUDGETS: Record<Loc, { low: number; mid: number }> = {
-  us: { low: 30, mid: 40 }, uk: { low: 15, mid: 25 }, au: { low: 45, mid: 60 },
-  es: { low: 20, mid: 30 }, de: { low: 15, mid: 25 }, it: { low: 20, mid: 30 },
-  nl: { low: 20, mid: 30 }, be: { low: 20, mid: 30 }, "be-fr": { low: 20, mid: 30 },
+  us: { low: 40, mid: 50 }, uk: { low: 15, mid: 25 }, au: { low: 60, mid: 75 },
+  es: { low: 20, mid: 30 }, de: { low: 20, mid: 30 }, it: { low: 25, mid: 35 },
+  nl: { low: 25, mid: 35 }, be: { low: 25, mid: 35 }, "be-fr": { low: 25, mid: 35 },
 }
 
 export type Meal = { day: number; slot: "lunch" | "dinner"; recipe: Recipe }
@@ -233,46 +239,147 @@ function build(loc: Loc, seed: string, opts: PlanOpts): Plan {
   }
 }
 
-export function planFor(loc: Loc, key: PlanKey): Plan {
+export function planFor(loc: Loc, key: PlanKey, week?: string): Plan {
   const def = PLAN_DEFS.find((d) => d.key === key)!
   const budget = def.budget ? BUDGETS[loc][def.budget] : undefined
-  return buildPlan(loc, key, { people: def.people, nights: def.nights, both: def.both, budget, filter: def.filter })
+  return buildPlan(loc, key, { people: def.people, nights: def.nights, both: def.both, budget, filter: def.filter, week })
 }
 
 /**
  * The week a supermarket page shows: five dinners for two on the edition's
  * everyday budget, seeded by the chain so each page gets its own menu.
  */
-export function storePlan(loc: Loc, storeSlug: string, people = 2): Plan {
-  return buildPlan(loc, `store:${storeSlug}`, { people, nights: 5, budget: BUDGETS[loc].mid })
+export function storePlan(loc: Loc, storeSlug: string, people = 2, week?: string): Plan {
+  return buildPlan(loc, `store:${storeSlug}`, { people, nights: 5, budget: BUDGETS[loc].mid, week })
 }
 
-// ── Spain: the budget ladder ────────────────────────────────────────────────
-// Weekly menus by amount × household × meals. In Spain the cap holds for both
-// figures of a week: the cost by the serving and the ticket in whole packs.
-// Every row was checked against 60 consecutive weeks before it was listed;
-// combinations the recipe book cannot keep under the cap are not here (five
-// dinners for one person under 15 € failed twice in 60 weeks, for example).
+// ── the budget ladder ───────────────────────────────────────────────────────
+// Weekly menus by amount × household × meals, per edition. The cap holds for
+// both figures of a week: the cost by the serving and the ticket in whole
+// packs. Every row was checked against 52 consecutive ISO weeks (60 for
+// Spain) with this generator before it was listed; combinations a recipe book
+// cannot keep under the cap are not here (five dinners for one person under
+// 15 € failed twice in 60 weeks in Spain, for example). Re-check a row before
+// changing its amount (and BUDGETS above, and after every new price table or
+// recipe book): build each plan for 52 consecutive weeks with `budgetPlanFor(
+// loc, row, "2027-W03")` and require `fitsBudget` on all of them.
+//
+// `id` seeds the menu and never changes. The URL slug and the texts of a row
+// come from the edition's content module (lib/pick/i18n/pages), so a ladder
+// only becomes pages once the copy of its language exists.
 
-export type BudgetPlan = { slug: string; people: number; nights: number; both: boolean; budget: number }
+export type LadderRow = { id: string; people: number; nights: number; both: boolean; budget: number }
+/** A ladder row with the slug its edition's copy gives it. */
+export type BudgetPlan = LadderRow & { slug: string }
 
-const BUDGET_LADDER: Partial<Record<Loc, BudgetPlan[]>> = {
+const row = (people: number, nights: number, both: boolean, budget: number, id?: string): LadderRow => ({
+  id: id ?? `${both ? "b" : "d"}${nights}-p${people}-${budget}`, people, nights, both, budget,
+})
+
+// One amount per kind of week (household × days × meals) and edition, so the
+// same kind of week can be linked across countries (hreflang). Order of the
+// rows: one person (5 dinners; lunch and dinner), two people (7 dinners; lunch
+// and dinner 5 days; lunch and dinner 7 days), four people (5 dinners; 7
+// dinners; lunch and dinner 7 days). Five dinners for two are BUDGETS above.
+const BUDGET_LADDER: Partial<Record<Loc, LadderRow[]>> = {
+  // Spain went live first: its ids are the slugs the pages were published with.
   es: [
-    { slug: "economico-20-euros-una-persona", people: 1, nights: 5, both: false, budget: 20 },
-    { slug: "comida-y-cena-30-euros-una-persona", people: 1, nights: 5, both: true, budget: 30 },
-    { slug: "7-cenas-40-euros", people: 2, nights: 7, both: false, budget: 40 },
-    { slug: "comida-y-cena-50-euros", people: 2, nights: 5, both: true, budget: 50 },
-    { slug: "7-dias-60-euros", people: 2, nights: 7, both: true, budget: 60 },
-    { slug: "economico-40-euros-4-personas", people: 4, nights: 5, both: false, budget: 40 },
-    { slug: "7-cenas-60-euros-4-personas", people: 4, nights: 7, both: false, budget: 60 },
-    { slug: "7-dias-100-euros-4-personas", people: 4, nights: 7, both: true, budget: 100 },
+    row(1, 5, false, 20, "economico-20-euros-una-persona"),
+    row(1, 5, true, 30, "comida-y-cena-30-euros-una-persona"),
+    row(2, 7, false, 40, "7-cenas-40-euros"),
+    row(2, 5, true, 50, "comida-y-cena-50-euros"),
+    row(2, 7, true, 60, "7-dias-60-euros"),
+    row(4, 5, false, 40, "economico-40-euros-4-personas"),
+    row(4, 7, false, 60, "7-cenas-60-euros-4-personas"),
+    row(4, 7, true, 100, "7-dias-100-euros-4-personas"),
+  ],
+  us: [
+    row(1, 5, false, 40),
+    row(1, 5, true, 70),
+    row(2, 7, false, 60),
+    row(2, 5, true, 80),
+    row(2, 7, true, 100),
+    row(4, 5, false, 60),
+    row(4, 7, false, 75),
+    row(4, 7, true, 150),
+  ],
+  uk: [
+    row(1, 5, false, 20),
+    row(1, 5, true, 25),
+    row(2, 7, false, 25),
+    row(2, 5, true, 30),
+    row(2, 7, true, 40),
+    row(4, 5, false, 25),
+    row(4, 7, false, 30),
+    row(4, 7, true, 50),
+  ],
+  au: [
+    row(1, 5, false, 60),
+    row(1, 5, true, 100),
+    row(2, 7, false, 80),
+    row(2, 5, true, 120),
+    row(2, 7, true, 175),
+    row(4, 5, false, 80),
+    row(4, 7, false, 120),
+    row(4, 7, true, 250),
+  ],
+  de: [
+    row(1, 5, false, 20),
+    row(1, 5, true, 30),
+    row(2, 7, false, 25),
+    row(2, 5, true, 30),
+    row(2, 7, true, 40),
+    row(4, 5, false, 25),
+    row(4, 7, false, 30),
+    row(4, 7, true, 60),
+  ],
+  it: [
+    row(1, 5, false, 25),
+    row(1, 5, true, 40),
+    row(2, 7, false, 35),
+    row(2, 5, true, 50),
+    row(2, 7, true, 60),
+    row(4, 5, false, 30),
+    row(4, 7, false, 40),
+    row(4, 7, true, 100),
+  ],
+  nl: [
+    row(1, 5, false, 25),
+    row(1, 5, true, 40),
+    row(2, 7, false, 35),
+    row(2, 5, true, 50),
+    row(2, 7, true, 60),
+    row(4, 5, false, 30),
+    row(4, 7, false, 40),
+    row(4, 7, true, 100),
+  ],
+  be: [
+    row(1, 5, false, 25),
+    row(1, 5, true, 45),
+    row(2, 7, false, 35),
+    row(2, 5, true, 40),
+    row(2, 7, true, 60),
+    row(4, 5, false, 30),
+    row(4, 7, false, 40),
+    row(4, 7, true, 80),
+  ],
+  "be-fr": [
+    row(1, 5, false, 25),
+    row(1, 5, true, 45),
+    row(2, 7, false, 35),
+    row(2, 5, true, 40),
+    row(2, 7, true, 60),
+    row(4, 5, false, 30),
+    row(4, 7, false, 40),
+    row(4, 7, true, 80),
   ],
 }
 
-export const budgetLadder = (loc: Loc): BudgetPlan[] => BUDGET_LADDER[loc] ?? []
+export const budgetLadder = (loc: Loc): LadderRow[] => BUDGET_LADDER[loc] ?? []
+export const ladderRow = row
 
-export function budgetPlanFor(loc: Loc, b: BudgetPlan, week?: string): Plan {
-  return buildPlan(loc, b.slug, { people: b.people, nights: b.nights, both: b.both, budget: b.budget, week })
+export function budgetPlanFor(loc: Loc, b: LadderRow, week?: string): Plan {
+  return buildPlan(loc, b.id, { people: b.people, nights: b.nights, both: b.both, budget: b.budget, week })
 }
 
 /** Does a plan with a cap really land under it, with every slot filled? */

@@ -11,7 +11,7 @@ import type { Dict } from "./en"
 export const de: Dict = {
   meta: {
     brand: "Pick",
-    siteName: "Pick: Essensplaner & Rezepte",
+    siteName: "Pick, der Essensplaner für die Woche",
   },
 
   nav: {
@@ -44,8 +44,8 @@ export const de: Dict = {
   },
 
   home: {
-    title: "Pick: Essensplaner mit Wochenplan, Einkaufsliste und Budget",
-    description: "Pick plant dein Mittag- und Abendessen für die Woche, passend zu Budget und Ernährung, und schreibt die Einkaufsliste mit geschätzten Kosten. {n} Rezepte für {country}. iPhone-App, 3 Tage kostenlos testen, ohne Konto.",
+    title: "Pick: Essensplaner-App mit Wochenplan und Einkaufsliste",
+    description: "Pick plant Mittag- und Abendessen für die Woche nach deinem Budget und schreibt die Einkaufsliste mit geschätzten Kosten. iPhone-App, 3 Tage gratis testen.",
     eyebrow: "Essensplaner fürs iPhone",
     h1a: "was koche ich heute?",
     h1b: "die Woche steht",
@@ -104,13 +104,13 @@ export const de: Dict = {
 
     storesEyebrow: "Dein Supermarkt",
     storesTitle: "geplant für den Laden, in dem du einkaufst",
-    storesLead: "Wähl deine Kette und Pick baut die Einkaufsliste so auf wie den Kassenbon dieses Marktes. Tipp auf einen Markt und sieh dir eine Beispielwoche an.",
+    storesLead: "Wähl deine Kette, und Pick stellt deine Einkaufsliste dar wie den Kassenbon dieses Marktes. Tipp auf einen Markt und sieh dir eine Beispielwoche an.",
     storesNote: "Namen und Logos der Supermärkte gehören ihren Inhabern. Pick steht mit keinem von ihnen in Verbindung und wird von keinem gesponsert oder empfohlen. Die Kosten sind Schätzwerte für {country}, nicht die Preise einer bestimmten Kette.",
 
     booksEyebrow: "Das Rezeptbuch",
     booksTitle: "{n} Rezepte für {country}",
     booksLead: "Jedes mit Foto, Zubereitungszeit, Nährwerten und geschätzten Kosten pro Portion. Das ganze Rezeptbuch steckt in der App, hier gibt es eine Kostprobe.",
-    booksCta: "Kostprobe aus {n} Rezepten ansehen",
+    booksCta: "Kostprobe der {n} Rezepte ansehen",
 
     priceEyebrow: "Preise",
     priceTitle: "3 Tage kostenlos testen",
@@ -142,7 +142,7 @@ export const de: Dict = {
     },
     {
       q: "Sind das die echten Preise aus dem Supermarkt?",
-      a: "Es sind Schätzwerte. Pick rechnet mit einer Tabelle typischer Preise von 2026 für {country}, Packung für Packung, und ermittelt so, was eine Woche kostet. Die Summe liegt nah dran, ist aber nicht der aktuelle Preis einer bestimmten Kette. Wählst du einen anderen Supermarkt, ändert sie sich nicht.",
+      a: "Es sind Schätzwerte. Pick rechnet mit einer Tabelle typischer Preise von 2026 für {country}, Packung für Packung, und ermittelt so, was eine Woche kostet. Die Summe ist ein Richtwert und nicht der aktuelle Preis einer bestimmten Kette. Wählst du einen anderen Supermarkt, ändert sie sich nicht.",
     },
     {
       q: "Brauche ich ein Konto?",
@@ -166,7 +166,7 @@ export const de: Dict = {
     },
     {
       q: "Gibt es Pick für Android?",
-      a: "Noch nicht. Pick gibt es fürs iPhone, ab iOS 17.",
+      a: "Nein. Pick gibt es nur fürs iPhone, ab iOS 17.",
     },
     {
       q: "Sind die Fotos echt?",
@@ -175,14 +175,14 @@ export const de: Dict = {
   ],
 
   recipe: {
-    indexTitle: "Rezepte mit Kosten und Nährwerten: Kostprobe aus {n}",
-    indexDescription: "Eine Kostprobe aus dem Pick-Rezeptbuch für {country}: Mittag- und Abendessen mit Zubereitungszeit, geschätzten Kosten pro Portion, Kalorien und Nährwerten. Alle {n} Rezepte mit jedem Schritt gibt es in der iPhone-App.",
-    indexH1: "eine Kostprobe aus {n} Rezepten",
+    indexTitle: "Rezepte mit Kosten und Nährwerten: eine Kostprobe",
+    indexDescription: "Eine Kostprobe aus dem Pick-Rezeptbuch: Gerichte mit Zeit, geschätzten Kosten pro Portion und Nährwerten. Alle {n} Rezepte gibt es in der iPhone-App.",
+    indexH1: "eine Kostprobe der {n} Rezepte",
     indexLead: "Mittag- und Abendessen aus dem Rezeptbuch für {country}, jeweils mit Zubereitungszeit, geschätzten Kosten pro Portion und Nährwerten. Öffne eins und sieh dir die Zutaten und den ersten Schritt an.",
     browse: "Stöbern nach",
     az: "Rezepte zum Reinschauen, von A bis Z",
-    title: "{name}: Rezept, Kosten und Nährwerte",
-    description: "{name}: {minutes} Minuten, etwa {price} pro Portion, {kcal} kcal und {protein} g Eiweiß. Hier: Zutaten, geschätzte Kosten und Nährwerte. Die ganze Zubereitung gibt es in der Pick-App.",
+    title: "{name}: Rezept und Kosten",
+    description: "{name}: {minutes} Min., etwa {price} pro Portion, {kcal} kcal. Zutaten und Kosten hier, alle Schritte in der Pick-App.",
     intro: "{name}: in {minutes} Minuten fertig, etwa {price} pro Portion ({compare} Schnitt von {avg} in diesem Rezeptbuch). Eine Portion hat {kcal} kcal und {protein} g Eiweiß.",
     cheaper: "unter dem",
     dearer: "über dem",
@@ -213,8 +213,8 @@ export const de: Dict = {
   },
 
   ideas: {
-    indexTitle: "Was koche ich heute? Rezeptideen nach Ernährung, Zeit, Budget und Zutat",
-    indexDescription: "Finde, was du heute kochst: die {n} Rezepte aus dem Rezeptbuch für {country}, sortiert in schnelle Gerichte, günstige Rezepte, vegetarisch, proteinreich und mehr. Hier siehst du eine Auswahl mit geschätzten Kosten, das ganze Rezeptbuch gibt es in der Pick-App.",
+    indexTitle: "Was koche ich heute? Rezeptideen nach Zeit und Budget",
+    indexDescription: "Was koche ich heute? Rezeptideen aus {n} Rezepten: schnell, günstig, vegetarisch, proteinreich. Hier eine Auswahl mit Kosten, alle Rezepte in der Pick-App.",
     indexH1: "was koche ich heute?",
     indexLead: "So findest du schneller, was diese Woche auf den Tisch kommt.",
     count: "Rezepte",
@@ -233,13 +233,13 @@ export const de: Dict = {
       cuisine: "Nach Länderküche",
       star: "Nach Hauptzutat",
     },
-    hubDescription: "{title}: {n} Rezepte im Pick-Rezeptbuch für {country}, im Schnitt {price} pro Portion. Hier siehst du eine Auswahl mit Zubereitungszeit, Nährwerten und geschätzten Kosten, den Rest gibt es in der App.",
+    hubDescription: "{title}: {n} Rezepte im Pick-Rezeptbuch, im Schnitt {price} pro Portion. Hier siehst du eine Auswahl, alle Rezepte gibt es in der App.",
     freeFromNote: "Auf Basis der Zutaten im jeweiligen Rezept. Lies immer das Etikett der Produkte, die du kaufst.",
   },
 
   plans: {
-    indexTitle: "Wochenplan Essen: fertige Essenspläne mit Einkaufsliste und Kosten",
-    indexDescription: "Fertige Wochenpläne fürs Essen in {country}: günstig, vegetarisch, proteinreich, für eine Person, für Familien und nach Supermarkt. Jeder Essensplan mit Einkaufsliste und geschätzter Gesamtsumme. Jede Woche neu.",
+    indexTitle: "Wochenplan Essen: fertige Essenspläne mit Einkaufsliste",
+    indexDescription: "Fertige Wochenpläne fürs Essen: günstig, vegetarisch, für Familien und nach Supermarkt. Mit Einkaufsliste und geschätzten Kosten. Jeden Montag neu.",
     indexH1: "Wochenpläne fürs Essen",
     indexLead: "Fertige Wochenpläne: die Gerichte, die geschätzten Kosten und die Einkaufsliste. Jeden Montag neu. Du willst einen Plan für dein Budget und deine Ernährung? Dafür gibt es die App.",
     byGoal: "Nach Budget und Haushalt",
@@ -280,7 +280,7 @@ export const de: Dict = {
     faqHow: "Wie entsteht dieser Wochenplan?",
     faqHowA: "Er wird aus den {n} Rezepten des Pick-Rezeptbuchs für {country} zusammengestellt, nach denselben Regeln wie in der App: keine Hauptzutat doppelt in der Woche und die Arten von Gerichten gut verteilt. Der Plan wechselt jeden Montag.",
     faqCost: "Wie genau sind die Kosten?",
-    faqCostA: "Es ist eine Schätzung: Für jedes Gericht sind die Kosten pro Portion aus typischen Supermarktpreisen in {country} im Jahr 2026 berechnet. Deine tatsächliche Summe liegt nah dran, aber nicht auf den Cent genau.",
+    faqCostA: "Es ist eine Schätzung: Für jedes Gericht sind die Kosten pro Portion aus typischen Supermarktpreisen in {country} im Jahr 2026 berechnet. Sie zeigt dir die Größenordnung, nicht den Betrag auf den Cent.",
     faqChange: "Kann ich Gerichte oder die Personenzahl ändern?",
     faqChangeA: "Auf dieser Seite ist der Plan fest. In der Pick-App stellst du dein eigenes Budget, deinen Haushalt und deine Ernährung ein, tauschst jedes Gericht mit einem Tipp und bekommst die Einkaufsliste in ganzen Packungen.",
   },
@@ -301,7 +301,7 @@ export const de: Dict = {
     },
     "budget-mid": {
       slug: "guenstig-{b}-euro",
-      title: "Wochenplan günstig: Essensplan für 2 unter {price}",
+      title: "Essensplan günstig: 5 Abendessen für 2 unter {price}",
       h1: "eine Woche Abendessen unter {price}",
       lead: "Fünf Abendessen für zwei mit {price} Budget: etwas mehr Spielraum als im günstigsten Plan und damit mehr Abwechslung.",
     },
@@ -319,7 +319,7 @@ export const de: Dict = {
     },
     "full-week": {
       slug: "7-tage",
-      title: "Essensplan Woche: 7 Tage Mittagessen und Abendessen für 2",
+      title: "Essensplan Woche: 7 Tage Mittag- und Abendessen für 2",
       h1: "Essensplan für 7 Tage",
       lead: "Mittagessen und Abendessen für sieben Tage, für zwei Personen: vierzehn Mahlzeiten, eine Einkaufsliste.",
     },
@@ -343,7 +343,7 @@ export const de: Dict = {
     },
     "high-protein": {
       slug: "proteinreich",
-      title: "Proteinreicher Wochenplan: 5 Abendessen mit über 30 g Eiweiß",
+      title: "Proteinreicher Wochenplan: 5 Abendessen ab 30 g Eiweiß",
       h1: "proteinreicher Wochenplan",
       lead: "Fünf Abendessen für zwei mit mindestens 30 g Eiweiß pro Portion.",
     },
@@ -355,7 +355,7 @@ export const de: Dict = {
     },
     quick: {
       slug: "schnell",
-      title: "Wochenplan mit schnellen Gerichten: 5 Abendessen in 25 Minuten",
+      title: "Schneller Wochenplan: 5 Abendessen in 25 Minuten",
       h1: "schneller Wochenplan für den Feierabend",
       lead: "Fünf Abendessen für zwei, die jeweils in höchstens 25 Minuten auf dem Tisch stehen.",
     },
