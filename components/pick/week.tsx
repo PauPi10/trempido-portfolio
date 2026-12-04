@@ -33,7 +33,7 @@ export function WeekTable({ loc, plan, compact = false }: { loc: Loc; plan: Plan
                   {plan.both && <em>{m.slot === "lunch" ? t.plans.lunch : t.plans.dinner}</em>}
                   <strong>{m.recipe.name}</strong>
                   <span>
-                    {clock(m.recipe)} {t.recipe.min} · {m.recipe.kcal} kcal · {m.recipe.protein} g {t.recipe.protein.toLowerCase()}
+                    {clock(m.recipe)} {t.recipe.min} · {m.recipe.kcal} kcal · {m.recipe.protein} g {(ed(loc).lang === "de" ? t.recipe.protein : t.recipe.protein.toLowerCase())}
                   </span>
                 </span>
                 <span className="pp-meal__price">
@@ -83,7 +83,7 @@ export function WeekBoard({ loc, plan, eager = 0 }: { loc: Loc; plan: Plan; eage
                 <span className="wk__meta">
                   <b>{clock(m.recipe)} {t.recipe.min}</b>
                   <b>{m.recipe.kcal} kcal</b>
-                  <b>{m.recipe.protein} g {t.recipe.protein.toLowerCase()}</b>
+                  <b>{m.recipe.protein} g {(ed(loc).lang === "de" ? t.recipe.protein : t.recipe.protein.toLowerCase())}</b>
                 </span>
                 <small>{ed(loc).money(m.recipe.price)} {t.plans.perServing}</small>
               </span>

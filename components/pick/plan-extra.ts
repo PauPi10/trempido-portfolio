@@ -42,7 +42,9 @@ export function planExtra(loc: Loc, plan: Plan, opts: { store?: Store; budget?: 
     const s = opts.store
     const groups = groceryList(dishes, plan.people)
     const top = groups.reduce((m, g) => (g.items.length > m.items.length ? g : m), groups[0])
-    const aisle = lower(t.plans.aisles[top.aisle as keyof typeof t.plans.aisles] ?? top.aisle)
+    // German nouns keep their capital even in the middle of a sentence.
+    const aisleName = t.plans.aisles[top.aisle as keyof typeof t.plans.aisles] ?? top.aisle
+    const aisle = langOf(loc) === "de" ? aisleName : lower(aisleName)
     const ingredients = [...new Set(dishes.map((r) => r.ingredients[0]?.name ?? "").filter(Boolean).map(c.format.ingredient))].slice(0, 4)
     const v = {
       store: s.name,

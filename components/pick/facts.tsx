@@ -273,7 +273,7 @@ function CostPage({ loc, same }: { loc: Loc; same: Same }) {
           </div>
 
           <h2>{c.staplesTitle}</h2>
-          <p>{fill(c.staplesBody, { ...v, names: C(loc).format.list(table.stapleNames.map((n) => n.toLowerCase())) })}</p>
+          <p>{fill(c.staplesBody, { ...v, names: C(loc).format.list(table.stapleNames.map((n) => (ed(loc).lang === "de" ? n : n.toLowerCase()))) })}</p>
 
           <h2>{c.notTitle}</h2>
           <ul>{c.not.map((x) => <li key={x}>{fill(x, v)}</li>)}</ul>

@@ -194,7 +194,7 @@ export const de: PagesContent = {
       title: "Wochenplan Essen günstig: {n} Essenspläne nach Budget",
       description:
         "Fertige günstige Wochenpläne von {min} bis {max}, für {households} Personen. Jeder mit Gerichten, Einkaufsliste und dem geschätzten Kassenbon dieser Woche.",
-      h1: "günstige Wochenpläne fürs Essen",
+      h1: "günstige Wochenpläne",
       lead: "{n} günstige Essenspläne zum Nachkochen, von {min} bis {max} pro Woche, für {households} Personen. Zu jedem gibt es die Gerichte, die Einkaufsliste und eine Schätzung, was der Einkauf kostet.",
       tableTitle: "Alle günstigen Wochenpläne dieser Woche",
       cols: { menu: "Plan", what: "Was drin ist", cap: "Budget", servings: "Kosten nach Portionen", ticket: "Geschätzter Kassenbon", per: "Pro Portion" },
